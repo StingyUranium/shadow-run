@@ -1,4 +1,4 @@
-<!doctype html>
+\<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Shadow Run: City Chase</title>
 <script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
@@ -131,7 +131,7 @@ function filteredState(s,id){
  const shadow={id:"shadow",owner:s.shadow.owner,name:"Shadow",color:s.shadow.color,tickets:clone(s.shadow.tickets)};
  if(isShadow||s.winner)shadow.pos=s.shadow.pos;
  const legal=current?.owner===id&&!s.winner?shadowMoves(s):[];
- const v={round:Math.min(s.round,s.maxRound),maxRound:s.maxRound,reveals:[...s.reveals],turn:s.turn,leg:s.leg,doubleActive:s.doubleActive,shadow,detectives:clone(s.detectives),log:clone(s.log),lastSeen:s.lastSeen,history:[...s.history],winner:s.winner?clone(s.winner):null,legal,canDouble:isShadow&&current.owner===id&&getDoubleMoves(s).length>0,activeOwner:current.owner,actorName:current.name};
+ const v={round:Math.min(s.round,s.maxRound),maxRound:s.maxRound,reveals:[...s.reveals],turn:s.turn,leg:s.leg,doubleActive:s.doubleActive,shadow,detectives:clone(s.detectives),log:clone(s.log),lastSeen:s.lastSeen,history:[...s.history],winner:s.winner?clone(s.winner):null,legal,doubleMoves:isShadow&&current.owner===id&&!s.winner?getDoubleMoves(s):[],canDouble:isShadow&&current.owner===id&&getDoubleMoves(s).length>0,activeOwner:current.owner,actorName:current.name};
  if(s.winner)v.route=clone(s.route);
  return v;
 }
@@ -150,7 +150,7 @@ const keyName=s=>s.toLocaleLowerCase();
 const token=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join("");
 const roomId=()=>Array.from({length:6},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[randomIndex(32)]).join("");
 const peerId=code=>"shadow-run-city-v2-"+code;
-let mode=null, peer=null, upstream=null, room="", me=null, myName="", players=[], shadowId=null, counts={}, settings={length:"quick",tickets:"unlimited"}, state=null, view=null, chat=[], conns=new Map(), credentials=new Map(), localViewer=null, revision=0, seenRevision=-1, awaiting=false, timeout=null, lastHistory="", replayTimer=null;
+let mode=null, peer=null, upstream=null, room="", me=null, myName="", players=[], shadowId=null, counts={}, settings={length:"quick",tickets:"unlimited"}, state=null, view=null, chat=[], conns=new Map(), credentials=new Map(), localViewer=null, revision=0, seenRevision=-1, awaiting=false, timeout=null, lastHistory="", replayTimer=null, doubleArmed=false;
 function storageKey(code,name){return "shadowRun:"+code+":"+keyName(name)}
 function savedToken(code,name){try {let k=storageKey(code,name),t=localStorage.getItem(k);if(!t){t=token();localStorage.setItem(k,t)}return t}catch{return token()}}
 function publicRoster(){return players.map(p=>({id:p.id,name:p.name,online:p.online,host:p.host}))}
@@ -177,7 +177,7 @@ function receive(data){
 function showPass(owner){
  screen("game");$("turnLabel").textContent="Pass the device";$("turnDetail").textContent="Hidden information is concealed.";modal("Pass to "+(players.find(p=>p.id===owner)?.name||"next player"),"Only the current player should look at the screen.",[["I'm ready",()=>{closeModal();receive(payload(owner))},true]]);
 }
-function clearPrivate(){for(const id of ["tokens","route","players","travelLog","history","chat"])$(id).replaceChildren();document.querySelectorAll(".station.legal").forEach(e=>{e.classList.remove("legal");e.setAttribute("tabindex","-1");e.querySelector(".reach")?.remove();e.querySelector("title").textContent="Station "+e.dataset.id;e.setAttribute("aria-label","Station "+e.dataset.id)});$("shadowActions").hidden=true;$("result").hidden=true;$("black").checked=false;$("turnCard").classList.remove("yourturn");$("mapHint").textContent="Pass the device before continuing."}
+function clearPrivate(){for(const id of ["tokens","route","players","travelLog","history","chat"])$(id).replaceChildren();document.querySelectorAll(".station.legal").forEach(e=>{e.classList.remove("legal");e.setAttribute("tabindex","-1");e.querySelector(".reach")?.remove();e.querySelector("title").textContent="Station "+e.dataset.id;e.setAttribute("aria-label","Station "+e.dataset.id)});$("shadowActions").hidden=true;$("result").hidden=true;$("black").checked=false;doubleArmed=false;$("turnCard").classList.remove("yourturn");$("mapHint").textContent="Pass the device before continuing."}
 function defaultCounts(){
  const ds=players.filter(p=>p.id!==shadowId);counts={};
  ds.forEach((p,i)=>counts[p.id]=ds.length?Math.floor(5/ds.length)+(i<5%ds.length?1:0):0);
@@ -227,9 +227,9 @@ function handleRequest(id,msg){
  // Stale-action guard keyed to game history, so chat messages never invalidate a move.
  if(msg.stamp!==state.history.length)throw Error("The board changed. Try again.");
  if(actor(state).owner!==id)throw Error("It is not your turn.");
- if(msg.type==="move")state=applyMove(state,msg);
- else if(msg.type==="double")state=activateDouble(state);
- else throw Error("Unknown action.");
+ if(msg.type!=="move")throw Error("Unknown action.");
+ // A double move is committed atomically with its first leg; both return new objects, so a failure leaves state untouched.
+ state=msg.double===true?applyMove(activateDouble(state),msg):applyMove(state,msg);
  broadcast();
 }
 function request(msg){
@@ -243,7 +243,7 @@ function request(msg){
 function nameInput(){const name=safeName($("name").value);if(!name)throw Error("Enter your name first.");return name}
 function status(t){$("status").textContent=t}
 function initSession(newMode,name){
- mode=newMode;myName=name;players=[];state=null;view=null;chat=[];conns=new Map();credentials=new Map();shadowId=null;counts={};settings={length:"quick",tickets:"unlimited"};revision=0;seenRevision=-1;lastHistory="";localViewer=null;awaiting=false;clearTimeout(timeout);
+ mode=newMode;myName=name;players=[];state=null;view=null;chat=[];conns=new Map();credentials=new Map();shadowId=null;counts={};settings={length:"quick",tickets:"unlimited"};revision=0;seenRevision=-1;lastHistory="";localViewer=null;awaiting=false;doubleArmed=false;clearTimeout(timeout);
 }
 function networkAvailable(){if(typeof Peer!=="function")throw Error("PeerJS could not load. Check internet or play on this device.")}
 function makePeer(id){networkAvailable();return id?new Peer(id,{debug:0}):new Peer({debug:0})}
@@ -334,7 +334,7 @@ function ticketChip(type,n){let e=el("span",undefined,"ticket"),dot=el("i",undef
 function modal(title,body,actions){$("modalTitle").textContent=title;$("modalText").textContent=body;$("modalActions").replaceChildren();for(const [label,fn,primary]of actions){let b=el("button",label,primary?"primary":"");b.onclick=fn;$("modalActions").append(b)}$("modal").hidden=false}
 function closeModal(){$("modal").hidden=true}
 let toastTimer;function toast(t){$("toast").textContent=t;$("toast").hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").hidden=true,3000)}
-const HELP="🎯 Goal\nDetectives: land on the same station as Shadow, or trap them.\nShadow: stay free until the last round.\n\n👆 On your turn\nTap any glowing station. The ticket is picked for you, and the small label under each station shows which one. That's all!\n\n🔍 Clues\nShadow is hidden, but everyone sees which ticket Shadow used. On gold rounds Shadow's position is revealed. Orange circles show every station Shadow could be on right now.\n\n🕶 Shadow's tricks\nBlack ticket: hides your transport and lets you take ferries. Stations you can only reach that way use it automatically; tick \"Force Black ticket\" to use it anywhere.\nDouble move: move twice in one round.";
+const HELP="🎯 Goal\nDetectives: land on the same station as Shadow, or trap them.\nShadow: stay free until the last round.\n\n👆 On your turn\nTap any glowing station. The ticket is picked for you, and the small label under each station shows which one. That's all!\n\n🔍 Clues\nShadow is hidden, but everyone sees which ticket Shadow used. On gold rounds Shadow's position is revealed. Orange circles show every station Shadow could be on right now.\n\n🕶 Shadow's tricks\nBlack ticket: hides your transport and lets you take ferries. Stations you can only reach that way use it automatically; tick \"Force Black ticket\" to use it anywhere.\nDouble move: move twice in one round. Tap to switch it on, tap again to cancel; it's only used when you make your first move.";
 function render(){
  if(!view)return;
  $("leave").hidden=false;$("connectionLabel").textContent=mode==="local"?"ONE DEVICE":view.room+" · "+(mode==="host"?"HOST":"CONNECTED");
@@ -359,7 +359,8 @@ function renderLobby(){
 }
 function myId(){return mode==="local"?localViewer:me}
 function canAct(){return !!(view?.game&&!view.paused&&!view.game.winner&&view.game.activeOwner===myId()&&!awaiting)}
-function visibleMoves(){const v=view?.game;if(!canAct())return [];if(v.turn!==0||!$("black").checked)return v.legal;return v.legal.filter(m=>m.ticket==="black")}
+function baseMoves(){const v=view?.game;if(!canAct())return [];return v.turn===0&&doubleArmed?(v.doubleMoves||[]):v.legal}
+function visibleMoves(){const v=view?.game,moves=baseMoves();if(!v||v.turn!==0||!$("black").checked)return moves;return moves.filter(m=>m.ticket==="black")}
 // Auto-pick: the ticket type the mover holds most of; Black only when nothing else reaches the station.
 function bestMove(moves){const v=view.game,who=v.turn===0?v.shadow:v.detectives[v.turn-1],score=m=>m.ticket==="black"?-1:(who.tickets[m.ticket]||0);return moves.reduce((a,b)=>score(b)>score(a)?b:a)}
 function drawTokens(v,spots){
@@ -392,8 +393,12 @@ function renderGame(){
  $("turnCard").classList.toggle("yourturn",own);
  $("mapHint").textContent=(own?"Glowing stations are where you can go.":"Drag to pan, scroll or pinch to zoom.")+(spots?.length?" Shadow could be at "+spots.length+" station"+(spots.length===1?"":"s")+".":"");
  const shadowTurn=own&&isShadow&&v.turn===0;
- $("shadowActions").hidden=!shadowTurn;$("double").disabled=!v.canDouble;$("black").disabled=!shadowTurn||!v.legal.some(m=>m.ticket==="black");
- if(!shadowTurn)$("black").checked=false;
+ if(!shadowTurn||v.doubleActive||!v.canDouble)doubleArmed=false;
+ const dbl=$("double");dbl.disabled=!(v.canDouble||doubleArmed);dbl.classList.toggle("primary",doubleArmed);dbl.setAttribute("aria-pressed",String(doubleArmed));
+ dbl.textContent=v.doubleActive?"Double move · second leg":doubleArmed?"Double move ON · tap to cancel":"Double move (move twice this round)";
+ $("shadowActions").hidden=!shadowTurn;
+ const blackOk=shadowTurn&&baseMoves().some(m=>m.ticket==="black");
+ $("black").disabled=!blackOk;if(!blackOk)$("black").checked=false;
  $("result").hidden=!v.winner;$("backLobby").hidden=mode==="client";
  if(v.winner){$("winner").textContent=v.winner.team+" win!";$("reason").textContent=v.winner.reason;drawRoute(v.route)}
  else {$("route").replaceChildren();clearInterval(replayTimer)}
@@ -414,7 +419,8 @@ function drawRoute(route,limit=route?.length||0){
 function selectStation(to){
  if(Date.now()<suppressUntil||!canAct())return;
  const moves=visibleMoves().filter(m=>m.to===to);if(!moves.length)return;
- request({type:"move",to,ticket:bestMove(moves).ticket});
+ const double=doubleArmed&&view.game.turn===0;doubleArmed=false;
+ request({type:"move",to,ticket:bestMove(moves).ticket,double});
 }
 // ===== UI / LOBBY CONTROLS =====
 $("create").onclick=createOnline;$("join").onclick=joinOnline;$("local").onclick=createLocal;
@@ -432,7 +438,7 @@ $("start").onclick=()=>{
  state=makeGame(players,shadowId,counts,settings);localViewer=null;lastHistory="";box={x:0,y:0,w:1030,h:755};updateBox();broadcast();
 };
 $("copy").onclick=async()=>{const url=new URL(location.href);url.searchParams.set("room",room);try{await navigator.clipboard.writeText(url.href);toast("Invite link copied.")}catch{modal("Invite link",url.href,[["Close",closeModal,true]])}};
-$("black").onchange=renderLegal;$("double").onclick=()=>{if(canAct())request({type:"double"})};
+$("black").onchange=renderLegal;$("double").onclick=()=>{if(!canAct())return;const v=view.game;if(!doubleArmed&&!v.canDouble)return;doubleArmed=!doubleArmed;renderGame()};
 $("hints").onchange=()=>{if(view?.game)renderGame()};
 $("chatForm").onsubmit=e=>{e.preventDefault();const text=$("chatInput").value.trim();if(text&&view&&!awaiting){request({type:"chat",text});$("chatInput").value=""}};
 $("replay").onclick=()=>{const route=view?.game?.route;if(!route)return;clearInterval(replayTimer);let i=1;drawRoute(route,i);replayTimer=setInterval(()=>{drawRoute(route,++i);if(i>=route.length)clearInterval(replayTimer)},450)};
