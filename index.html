@@ -2,16 +2,16 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#2563eb">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317212e'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%232563eb' stroke-width='6'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23fff'/%3E%3C/svg%3E">
 <title>Shadow Run: City Chase</title>
-<script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
+<script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js" integrity="sha384-x0YgkOr/3UOZP2CRDxGW9e0Q+2Qjyr3uJrm4xU32Y7ZCNAo7Cc7bjhrZMi/dwczu" crossorigin="anonymous"></script>
 <style>
 :root{color-scheme:light;--bg:#f4f6fa;--panel:#fff;--line:#dde3ec;--muted:#5b6b7d;--ink:#17212e;--accent:#2563eb;--accent-soft:#dbeafe;--taxi:#e0a100;--bus:#16a374;--underground:#e5484d;--ferry:#1e3a8a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px system-ui,sans-serif}button,input,select{font:inherit}button{cursor:pointer;background:#eef2f7;color:var(--ink);border:1px solid #cdd6e1;border-radius:9px;padding:10px 14px;font-weight:650}button:hover:not(:disabled){background:#e2e8f0}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--accent);color:#fff;border-color:var(--accent)}.primary:hover:not(:disabled){background:#1d4ed8}input,select{background:#fff;border:1px solid #cdd6e1;border-radius:8px;color:var(--ink);padding:10px;min-width:0}h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,6vw,65px);line-height:.98;letter-spacing:-.06em}h2{font-size:21px}h3{font-size:14px;letter-spacing:.02em}p{line-height:1.6;color:var(--muted)}small,.muted{color:var(--muted)}.hidden,[hidden]{display:none!important}.top{display:flex;align-items:center;justify-content:space-between;padding:12px 22px;border-bottom:1px solid var(--line);gap:12px;background:#fff}.brand{font-weight:850;letter-spacing:-.05em;font-size:21px}.brand span{color:var(--accent)}.badge{border:1px solid var(--line);padding:6px 9px;border-radius:999px;font-size:12px;color:var(--muted);background:#fff}.home{min-height:calc(100vh - 64px);display:grid;place-items:center;padding:18px;background:radial-gradient(ellipse at 75% 30%,#dbeafe 0,transparent 66%)}.hero{width:min(880px,100%);display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}.hero>div:first-child{display:grid;gap:18px}.eyebrow{font-size:11px;letter-spacing:.2em;color:var(--accent);font-weight:800}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:13px;box-shadow:0 1px 3px #0f172a10}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.row>*{min-width:0}.grow{flex:1}.field{display:grid;gap:5px;font-size:12px;color:var(--muted)}.lobby{max-width:760px;margin:30px auto;padding:15px;display:grid;gap:16px}.room{font-size:36px;font-weight:900;letter-spacing:.15em;color:var(--accent)}.player{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.dot{width:9px;height:9px;border-radius:50%;display:inline-block;background:#16a34a}.offline{background:#ef4444}.game{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,350px);gap:12px;padding:12px;min-height:calc(100vh - 64px)}.mapcard{display:flex;flex-direction:column;min-height:70vh;padding:0;overflow:hidden;position:relative}.mapheader{padding:12px 15px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.mapwrap{flex:1;min-height:430px;position:relative;background:#e9eef2;overflow:hidden}svg{display:block;width:100%;height:100%;min-height:430px;touch-action:none;user-select:none}.mapfooter{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 15px;font-size:12px}.legend{display:inline-flex;gap:5px;align-items:center}.swatch{width:20px;height:4px;border-radius:4px}.mapbuttons{position:absolute;right:12px;bottom:12px;display:grid;gap:5px}.mapbuttons button{font-size:15px;padding:6px 12px;background:#fff;box-shadow:0 1px 4px #0f172a22}.station{cursor:default}.station.legal{cursor:pointer}.station.legal .core{stroke:var(--accent);stroke-width:4;fill:var(--accent-soft);filter:drop-shadow(0 0 4px #60a5fa)}.station.legal:hover .core{fill:var(--accent)}.station.legal:hover .num{fill:#fff}.side{display:flex;flex-direction:column;gap:10px}.side .card{padding:13px;gap:9px}.turn{color:var(--accent);font-size:19px;font-weight:800}.yourturn{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}.ticket{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:6px;padding:3px 6px;font-size:11px}.tdot{width:9px;height:9px;border-radius:50%;display:inline-block}.tickets{display:flex;gap:4px;flex-wrap:wrap}.log{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}.slot{min-height:45px;border:1px solid var(--line);border-radius:6px;padding:4px;font-size:10px;color:var(--muted);overflow-wrap:anywhere}.slot.reveal{border-color:#d97706;background:#fffbeb}.slot.now{background:#eff6ff;border-color:var(--accent)}.leg{font-weight:800;font-size:10px;display:block;margin-top:2px;border-left:3px solid;padding-left:3px;color:var(--ink)}.feed{max-height:125px;overflow:auto;display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:12px;overflow-wrap:anywhere}.feed div{border-bottom:1px solid #eef1f5;padding:4px 0}.modal{position:fixed;inset:0;background:#0f172a80;z-index:8;display:grid;place-items:center;padding:16px}.modal .card{width:min(440px,100%);max-height:90vh;overflow:auto}#modalText{white-space:pre-line}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);max-width:90%;padding:12px 18px;background:#17212e;border-radius:10px;z-index:20;color:#fff;box-shadow:0 10px 40px #0f172a40}.result{border-color:var(--accent)}.result h2{color:var(--accent)}.map-label{font-size:22px;font-weight:900;letter-spacing:3px;fill:#94a3b8;opacity:.6;pointer-events:none}.map-caption{font-size:11px;fill:#3b6f93;letter-spacing:3px}.actions{display:grid;gap:8px}.warn{color:#b45309;font-weight:700}#status{min-height:20px;color:#b45309}.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 1.4s ease-out infinite;pointer-events:none}@keyframes pulse{from{transform:scale(1);opacity:.8}to{transform:scale(2.4);opacity:0}}.screen{display:none}.screen.active{display:block}.screen.home.active{display:grid}.screen.game.active{display:grid}.screen.lobby.active{display:grid}.station.hint .core{fill:#fde68a;stroke:#d97706;stroke-width:5}.hintring{fill:none;stroke:#d97706;stroke-width:3}.bot{font-size:11px;color:#7c3aed;font-weight:800}.player .x{padding:4px 9px;font-size:12px}#sound{padding:8px 11px}
 @media(max-width:800px){.hero{grid-template-columns:1fr;gap:24px}.game{grid-template-columns:1fr}.mapcard{min-height:55vh}.mapwrap,svg{min-height:400px}.top{padding:10px 12px}.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.side>.card:first-child,.side>.card:last-child{grid-column:1/-1}}@media(max-width:480px){.side{display:flex}.mapwrap,svg{min-height:330px}.mapcard{min-height:0}.hero{gap:20px}}
 </style></head><body>
 <header class="top"><div class="brand">SHADOW<span> / </span>RUN</div><div class="row"><button id="sound" aria-label="Sound on" title="Sound on/off">🔊</button><button id="help">How to play</button><span class="badge" id="connectionLabel">CITY CHASE</span><button id="leave" hidden>Leave</button></div></header>
 <section id="home" class="screen home active"><div class="hero"><div><div class="eyebrow">01 / THE PURSUIT</div><h1>Shadow Run:<br>City Chase</h1><p>One fugitive. A river city of 108 stations. Up to five detectives. Tap a glowing station to move — that's it.</p><p>2–6 players · quick or full game · online or one shared device</p></div><div class="card"><h2>Enter the city</h2><label for="name">Your name</label><input id="name" maxlength="24" autocomplete="nickname" placeholder="Agent name"><button class="primary" id="create">Create online game</button><div class="row"><input class="grow" id="roomInput" maxlength="6" placeholder="ROOM CODE" autocomplete="off"><button id="join">Join game</button></div><div class="row"><button class="grow" id="local">Play on this device</button><button class="grow" id="vsCpu">🤖 Play vs computer</button></div><button id="resume" class="primary" hidden>▶ Resume game on this device</button><p>Online play needs internet and WebRTC. The host's device holds the fugitive's real position, so for fair play let the fugitive host.</p><div id="status" aria-live="polite"></div></div></div></section>
-<section id="lobby" class="screen lobby"><div class="card"><div class="row"><h2 class="grow">Briefing room</h2><span class="badge" id="lobbyMode"></span></div><div class="room" id="roomCode"></div><div class="row"><button id="copy">Copy invite link</button><small id="lobbyHint"></small></div></div><div class="card"><h3>Players & assignments</h3><div id="roster"></div><div id="hostControls" class="actions"><div class="row"><input class="grow" id="localName" maxlength="24" placeholder="Add local player"><button id="addLocal">Add</button></div><button id="addBot">🤖 Add computer player</button><label class="field">Fugitive (Shadow)<select id="shadowSelect"></select></label><div class="row"><label class="field grow">Game length<select id="lengthSelect"><option value="quick">Quick · 12 rounds</option><option value="full">Full · 24 rounds</option></select></label><label class="field grow">Detective tickets<select id="ticketSelect"><option value="unlimited">Unlimited (easy)</option><option value="limited">Limited (classic)</option></select></label></div><p>Give the other players 1–5 detectives in total. One player can control several.</p><button class="primary" id="start">Start game</button></div><p id="lobbyInfo"></p></div><div class="card"><h3>Quick guide</h3><p>Tap a glowing station to move; the ticket is chosen for you. Detectives win by landing on Shadow or trapping them. Shadow wins by staying free until the last round. Shadow's position is revealed on gold rounds, and orange circles show everywhere Shadow could be. Detectives can't use ferries or share a station.</p></div></section>
-<section id="game" class="screen game"><div class="card mapcard"><div class="mapheader"><div><h2>Harborlight City</h2><small id="mapHint">Tap a glowing station to move.</small></div><span class="badge" id="mapRound"></span></div><div class="mapwrap"><svg id="map" viewBox="0 0 1030 755" role="img" aria-label="Harborlight City transit map"><g id="base"></g><g id="stations"></g><g id="route"></g><g id="tokens"></g></svg><div class="mapbuttons"><button id="findMe" aria-label="Find active piece">◎ Find</button><button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="resetZoom">Fit</button></div></div><div class="mapfooter"><span class="legend"><i class="swatch" style="background:var(--taxi)"></i>Taxi</span><span class="legend"><i class="swatch" style="background:var(--bus)"></i>Bus</span><span class="legend"><i class="swatch" style="background:var(--underground)"></i>Tube</span><span class="legend"><i class="swatch" style="background:var(--ferry)"></i>Ferry</span><span class="legend" style="color:#b45309">◎ Last seen</span><label class="legend" style="color:#c2410c"><input type="checkbox" id="hints" checked> Show where Shadow could be</label></div></div><aside class="side"><div class="card" id="turnCard"><small id="roundLabel"></small><div class="turn" id="turnLabel"></div><p id="turnDetail"></p><div class="actions" id="shadowActions"><label><input type="checkbox" id="black"> Force Black ticket (hides your transport)</label><button id="double">Double move (move twice this round)</button></div><button id="suggest" hidden>💡 Suggest a move</button><div id="result" class="card result" hidden><h2 id="winner"></h2><p id="reason"></p><button id="replay">Replay Shadow's route</button><button id="backLobby">Return to lobby</button></div></div><div class="card"><h3>Field team</h3><div id="players"></div></div><div class="card"><h3>Shadow travel log</h3><div class="log" id="travelLog"></div><small>Gold = Shadow is revealed that round. A double move shares one slot.</small></div><div class="card"><h3>Move history</h3><div class="feed" id="history"></div></div><div class="card"><h3>Team channel</h3><div class="feed" id="chat"></div><form class="row" id="chatForm"><input id="chatInput" class="grow" maxlength="240" placeholder="Send a message"><button>Send</button></form></div></aside></section>
-<div id="modal" class="modal" hidden><div class="card"><h2 id="modalTitle"></h2><p id="modalText"></p><div id="modalActions" class="actions"></div></div></div><div id="toast" class="toast" hidden role="status"></div>
+<section id="lobby" class="screen lobby"><div class="card"><div class="row"><h2 class="grow">Briefing room</h2><span class="badge" id="lobbyMode"></span></div><div class="room" id="roomCode"></div><div class="row"><button id="copy">Copy invite link</button><small id="lobbyHint"></small></div></div><div class="card"><h3>Players & assignments</h3><div id="roster"></div><div id="hostControls" class="actions"><div class="row"><input class="grow" id="localName" maxlength="24" placeholder="Add local player"><button id="addLocal">Add</button></div><button id="addBot">🤖 Add computer player</button><label class="field">Fugitive (Shadow)<select id="shadowSelect"></select></label><div class="row"><label class="field grow">Game length<select id="lengthSelect"><option value="quick">Quick · 12 rounds</option><option value="full">Full · 24 rounds</option></select></label><label class="field grow">Detective tickets<select id="ticketSelect"><option value="unlimited">Unlimited (easy)</option><option value="limited">Limited (classic)</option></select></label></div><p>Give the other players 1–5 detectives in total. One player can control several.</p><button class="primary" id="start">Start game</button></div><p id="lobbyInfo"></p></div><div class="card"><h3>Quick guide</h3><p>Tap a glowing station to move; the ticket is chosen for you (Shadow is asked when two ordinary tickets reach the same station). Detectives win by landing on Shadow or trapping them. Shadow wins by staying free until the last round. Shadow's position is revealed on gold rounds, and orange circles show everywhere Shadow could be. Detectives can't use ferries or share a station.</p></div></section>
+<section id="game" class="screen game"><div class="card mapcard"><div class="mapheader"><div><h2>Harborlight City</h2><small id="mapHint">Tap a glowing station to move.</small></div><span class="badge" id="mapRound"></span></div><div class="mapwrap"><svg id="map" viewBox="0 0 1030 755" role="group" aria-label="Harborlight City transit map. Use Tab to reach the stations you can move to."><g id="base" aria-hidden="true"></g><g id="stations"></g><g id="route" aria-hidden="true"></g><g id="tokens" aria-hidden="true"></g></svg><div class="mapbuttons"><button id="findMe" aria-label="Find active piece">◎ Find</button><button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="resetZoom">Fit</button></div></div><div class="mapfooter"><span class="legend"><i class="swatch" style="background:var(--taxi)"></i>Taxi</span><span class="legend"><i class="swatch" style="background:var(--bus)"></i>Bus</span><span class="legend"><i class="swatch" style="background:var(--underground)"></i>Tube</span><span class="legend"><i class="swatch" style="background:var(--ferry)"></i>Ferry</span><span class="legend" style="color:#b45309">◎ Last seen</span><label class="legend" style="color:#c2410c"><input type="checkbox" id="hints" checked> Show where Shadow could be</label></div></div><aside class="side"><div class="card" id="turnCard"><small id="roundLabel"></small><div class="turn" id="turnLabel"></div><p id="turnDetail"></p><div class="actions" id="shadowActions"><label><input type="checkbox" id="black"> Force Black ticket (hides your transport)</label><button id="double">Double move (move twice this round)</button></div><button id="suggest" hidden>💡 Suggest a move</button><div id="offlineControls" class="actions" hidden></div><div id="result" class="card result" hidden><h2 id="winner"></h2><p id="reason"></p><button id="replay">Replay Shadow's route</button><button id="backLobby">Return to lobby</button></div></div><div class="card"><h3>Field team</h3><div id="players"></div></div><div class="card"><h3>Shadow travel log</h3><div class="log" id="travelLog"></div><small>Gold = Shadow is revealed that round. A double move shares one slot.</small></div><div class="card"><h3>Move history</h3><div class="feed" id="history"></div></div><div class="card"><h3>Team channel</h3><div class="feed" id="chat"></div><form class="row" id="chatForm"><input id="chatInput" class="grow" maxlength="240" placeholder="Send a message"><button>Send</button></form></div></aside></section>
+<div id="modal" class="modal" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalText"><h2 id="modalTitle"></h2><p id="modalText"></p><div id="modalActions" class="actions"></div></div></div><div id="toast" class="toast" hidden role="status"></div>
 <script>
 "use strict";
 // ===== MAP DATA: original 108-station Harborlight City, deterministic layout =====
@@ -90,16 +90,18 @@ function getDoubleMoves(s){
  if(s.turn!==0||s.leg!==0||s.doubleActive||s.shadow.tickets.double<1||s.winner)return [];
  return getLegalMoves(s).filter(m=>secondLegOk(s,m));
 }
-function shadowMoves(s){let moves=getLegalMoves(s);if(s.turn===0&&s.doubleActive&&s.leg===0)moves=moves.filter(m=>secondLegOk(s,m));return moves}
+// Legal moves for whoever is to act; during the first leg of a double move Shadow may only pick moves that leave a second leg.
+function currentMoves(s){let moves=getLegalMoves(s);if(s.turn===0&&s.doubleActive&&s.leg===0)moves=moves.filter(m=>secondLegOk(s,m));return moves}
 function applyMove(s,request){
  if(s.winner)throw Error("Game has ended.");
  if(!Number.isInteger(request.to)||typeof request.ticket!=="string")throw Error("Invalid move.");
- const moves=shadowMoves(s);
+ const moves=currentMoves(s);
  if(!moves.some(m=>m.to===request.to&&m.ticket===request.ticket))throw Error("That route or ticket is not legal.");
  const n=clone(s),p=actor(n),{to,ticket}=request;
- p.pos=to;p.tickets[ticket]--;
+ p.pos=to;if(n.turn===0||!n.unlimited)p.tickets[ticket]--; // unlimited detective tickets never run down, so "∞" stays true
  if(n.turn===0){
-  const reveal=n.reveals.includes(n.round), entry={ticket};
+  // occ: detective stations at the moment of this move (public). Shadow could not have been on or moved onto them.
+  const reveal=n.reveals.includes(n.round), entry={ticket,occ:n.detectives.map(d=>d.pos)};
   if(reveal){entry.reveal=to;n.lastSeen=to}
   n.log[n.round-1].push(entry);n.route.push({round:n.round,leg:n.leg+1,pos:to,ticket});
   n.history.push("Shadow used "+LABEL[ticket]+(reveal?" and was spotted at "+to+"!":"."));
@@ -122,7 +124,9 @@ function makeGame(players,shadowId,counts,opts){
   detectives.push({id:"d"+k,owner:p.id,name:"Detective "+["Blue","Orange","Violet","Teal","Gold"][k],pos:starts.pop(),color:TEAM[k],tickets:unlimited?{taxi:99,bus:99,underground:99}:{taxi:10,bus:8,underground:4}});
  }
  const shadow={id:"shadow",owner:shadowId,name:"Shadow",pos:starts.pop(),color:"#17212e",tickets:{taxi:4,bus:3,underground:3,black:detectives.length,double:2}};
- return settle({round:1,maxRound:cfg.rounds,reveals:[...cfg.reveals],turn:0,leg:0,doubleActive:false,shadow,detectives,log:Array.from({length:cfg.rounds},()=>[]),lastSeen:null,route:[{round:0,leg:0,pos:shadow.pos}],history:["The chase begins."],winner:null});
+ // startOptions is public: every start station the detectives did not take, so deduction never counts a detective's own start.
+ const startOptions=STARTS.filter(id=>!detectives.some(d=>d.pos===id));
+ return settle({unlimited,startOptions,round:1,maxRound:cfg.rounds,reveals:[...cfg.reveals],turn:0,leg:0,doubleActive:false,shadow,detectives,log:Array.from({length:cfg.rounds},()=>[]),lastSeen:null,route:[{round:0,leg:0,pos:shadow.pos}],history:["The chase begins."],winner:null});
 }
 // SECURITY BOUNDARY: only this host holds the authoritative state.
 // The host can inspect it in DevTools. Ideally Shadow should host.
@@ -131,17 +135,23 @@ function filteredState(s,id){
  const isShadow=s.shadow.owner===id, current=actor(s);
  const shadow={id:"shadow",owner:s.shadow.owner,name:"Shadow",color:s.shadow.color,tickets:clone(s.shadow.tickets)};
  if(isShadow||s.winner)shadow.pos=s.shadow.pos;
- const legal=current?.owner===id&&!s.winner?shadowMoves(s):[];
- const v={round:Math.min(s.round,s.maxRound),maxRound:s.maxRound,reveals:[...s.reveals],turn:s.turn,leg:s.leg,doubleActive:s.doubleActive,shadow,detectives:clone(s.detectives),log:clone(s.log),lastSeen:s.lastSeen,history:[...s.history],winner:s.winner?clone(s.winner):null,legal,doubleMoves:isShadow&&current.owner===id&&!s.winner?getDoubleMoves(s):[],canDouble:isShadow&&current.owner===id&&getDoubleMoves(s).length>0,activeOwner:current.owner,actorName:current.name};
+ const legal=current?.owner===id&&!s.winner?currentMoves(s):[];
+ // Older saves lack unlimited/startOptions: infer the first, fall back to all starts for the second.
+ const v={unlimited:s.unlimited??s.detectives.some(d=>d.tickets.taxi>=50),startOptions:[...(s.startOptions||STARTS)],round:Math.min(s.round,s.maxRound),maxRound:s.maxRound,reveals:[...s.reveals],turn:s.turn,leg:s.leg,doubleActive:s.doubleActive,shadow,detectives:clone(s.detectives),log:clone(s.log),lastSeen:s.lastSeen,history:[...s.history],winner:s.winner?clone(s.winner):null,legal,doubleMoves:isShadow&&current.owner===id&&!s.winner?getDoubleMoves(s):[],canDouble:isShadow&&current.owner===id&&getDoubleMoves(s).length>0,activeOwner:current.owner,actorName:current.name};
  if(s.winner||isShadow)v.route=clone(s.route); // Shadow sees their own trail; detectives only after the game
  return v;
 }
 // Public-information deduction: every station Shadow could be on, from the last sighting and tickets since.
+// Each log entry records where the detectives stood when Shadow moved: Shadow was not on those stations and could not move onto them.
 function possibleSpots(v){
  const flat=[];v.log.forEach(entries=>entries.forEach(e=>flat.push(e)));
- let set=new Set(STARTS),from=0;
+ let set=new Set(v.startOptions||STARTS),from=0;
  for(let i=flat.length-1;i>=0;i--)if(flat[i].reveal!=null){set=new Set([flat[i].reveal]);from=i+1;break}
- for(let i=from;i<flat.length;i++){const t=flat[i].ticket,next=new Set();for(const s of set)for(const m of (t==="black"?MODES:[t]))for(const n of GRAPH[s][m])next.add(n);set=next}
+ for(let i=from;i<flat.length;i++){
+  const t=flat[i].ticket,occ=new Set(flat[i].occ||[]),next=new Set();
+  for(const s of set){if(occ.has(s))continue;for(const m of (t==="black"?MODES:[t]))for(const n of GRAPH[s][m])if(!occ.has(n))next.add(n)}
+  set=next;
+ }
  const occupied=new Set(v.detectives.map(d=>d.pos));return [...set].filter(s=>!occupied.has(s));
 }
 // ===== NETWORK: one authority, per-recipient views, authenticated reconnection =====
@@ -151,7 +161,7 @@ const keyName=s=>s.toLocaleLowerCase();
 const token=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join("");
 const roomId=()=>Array.from({length:6},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[randomIndex(32)]).join("");
 const peerId=code=>"shadow-run-city-v2-"+code;
-let mode=null, peer=null, upstream=null, room="", me=null, myName="", players=[], shadowId=null, counts={}, settings={length:"quick",tickets:"unlimited"}, state=null, view=null, chat=[], conns=new Map(), credentials=new Map(), localViewer=null, revision=0, seenRevision=-1, awaiting=false, timeout=null, lastHistory="", replayTimer=null, doubleArmed=false, botTimer=null, hintStamp=-1, hintTo=null;
+let mode=null, peer=null, upstream=null, room="", me=null, myName="", players=[], shadowId=null, counts={}, settings={length:"quick",tickets:"unlimited"}, state=null, view=null, chat=[], conns=new Map(), credentials=new Map(), localViewer=null, revision=0, seenRevision=-1, awaiting=false, timeout=null, lastHistory="", replayTimer=null, doubleArmed=false, botTimer=null, hintStamp=-1, hintTo=null, hintTicket=null, countsCustom=false, chatTimes=new Map();
 function storageKey(code,name){return "shadowRun:"+code+":"+keyName(name)}
 function savedToken(code,name){try {let k=storageKey(code,name),t=localStorage.getItem(k);if(!t){t=token();localStorage.setItem(k,t)}return t}catch{return token()}}
 function publicRoster(){return players.map(p=>({id:p.id,name:p.name,online:p.online,host:p.host,bot:!!p.bot}))}
@@ -182,24 +192,49 @@ function receive(data){
 function showPass(owner){
  screen("game");$("turnLabel").textContent="Pass the device";$("turnDetail").textContent="Hidden information is concealed.";modal("Pass to "+(players.find(p=>p.id===owner)?.name||"next player"),"Only the current player should look at the screen.",[["I'm ready",()=>{closeModal();receive(payload(owner))},true]]);
 }
-function clearPrivate(){for(const id of ["tokens","route","players","travelLog","history","chat"])$(id).replaceChildren();document.querySelectorAll(".station.legal").forEach(e=>{e.classList.remove("legal");e.setAttribute("tabindex","-1");e.querySelector(".reach")?.remove();e.querySelector("title").textContent="Station "+e.dataset.id;e.setAttribute("aria-label","Station "+e.dataset.id)});$("shadowActions").hidden=true;$("result").hidden=true;$("black").checked=false;doubleArmed=false;tokenPos.clear();hintTo=null;$("suggest").hidden=true;$("turnCard").classList.remove("yourturn");$("mapHint").textContent="Pass the device before continuing."}
+function clearPrivate(){for(const id of ["tokens","route","players","travelLog","history","chat"])$(id).replaceChildren();document.querySelectorAll(".station.legal").forEach(e=>{e.classList.remove("legal");e.setAttribute("tabindex","-1");e.querySelector(".reach")?.remove();setStationText(e);e.setAttribute("aria-disabled","true")});$("shadowActions").hidden=true;$("offlineControls").hidden=true;$("result").hidden=true;$("black").checked=false;doubleArmed=false;tokenPos.clear();hintTo=null;$("suggest").hidden=true;$("turnCard").classList.remove("yourturn");$("mapHint").textContent="Pass the device before continuing."}
 function defaultCounts(){
  const ds=players.filter(p=>p.id!==shadowId);counts={};
- ds.forEach((p,i)=>counts[p.id]=ds.length?Math.floor(5/ds.length)+(i<5%ds.length?1:0):0);
+ ds.forEach((p,i)=>counts[p.id]=Math.floor(5/ds.length)+(i<5%ds.length?1:0));
 }
-function addPlayer(name,host=false,bot=false){const p={id:token(),name,online:true,host,bot};players.push(p);if(!shadowId)shadowId=p.id;defaultCounts();return p}
+// Once the host has set detective counts by hand, keep them: newcomers get one detective, and the lobby warns if the total passes five.
+function assignCounts(){
+ if(!countsCustom)return defaultCounts();
+ const next={};for(const p of players)if(p.id!==shadowId)next[p.id]=Number.isInteger(counts[p.id])&&counts[p.id]>0?counts[p.id]:1;counts=next;
+}
+function addPlayer(name,host=false,bot=false){const p={id:token(),name,online:true,host,bot};players.push(p);if(!shadowId)shadowId=p.id;assignCounts();return p}
 // Lobby only: drop players who are gone so the room never gets stuck waiting for them.
 function pruneOffline(){
  const before=players.length;players=players.filter(p=>p.online);
  for(const id of [...credentials.keys()])if(!players.some(p=>p.id===id))credentials.delete(id);
  if(!players.some(p=>p.id===shadowId))shadowId=players[0]?.id||null;
- if(players.length!==before)defaultCounts();
+ if(players.length!==before)assignCounts();
+}
+// In-game only (host): a computer takes over an offline player's seat so the game can go on.
+// The seat keeps its credentials, so the person can reclaim it by rejoining from the same browser.
+function replaceWithBot(id){
+ if(mode!=="host"||!state)return;const p=players.find(p=>p.id===id);if(!p||p.online||p.host)return;
+ p.bot=true;p.online=true;chat.push({name:"Room",text:p.name+" is now played by the computer until they rejoin."});broadcast();
 }
 function hostError(c,msg){send(c,{type:"error",message:msg})}
+// Liveness: PeerJS often never reports a guest whose tab closed or whose phone slept, which left the game waiting forever.
+// The host pings every 5 s; a guest whose hello said it answers pings (beats:true) and then misses three in a row is dropped.
+// Counting missed pings (not elapsed time) means a throttled background host tab cannot drop anyone by mistake,
+// and guests on an older copy, which never announce beats, are simply never dropped.
+const liveness=new WeakMap();let heartbeat=null;
+function dropConnection(id,c){if(conns.get(id)!==c)return;conns.delete(id);const p=players.find(p=>p.id===id);if(p)p.online=false;if(!state)pruneOffline();broadcast();try{c.close()}catch{}}
+function beat(){
+ if(mode!=="host"){clearInterval(heartbeat);heartbeat=null;return}
+ for(const [id,c] of [...conns]){const l=liveness.get(c);if(!l)continue;
+  l.missed=l.heard?0:l.missed+1;if(l.missed>=3){dropConnection(id,c);continue}
+  l.heard=false;send(c,{type:"ping"});
+ }
+}
 function attachIncoming(c){
  let bound=null;
  c.on("data",msg=>{
   if(!msg||typeof msg!=="object")return;
+  const l=liveness.get(c);if(l)l.heard=true;if(msg.type==="pong")return;
   if(!bound){
    if(msg.type!=="hello"){c.close();return}
    const name=safeName(msg.name),secret=typeof msg.secret==="string"?msg.secret:"";
@@ -207,13 +242,15 @@ function attachIncoming(c){
    let p=players.find(x=>keyName(x.name)===keyName(name));
    if(p){
     if(p.host||credentials.get(p.id)!==secret){hostError(c,"Name taken. Pick another name, or rejoin from your original browser.");return}
-    if(p.online){hostError(c,"That player is already connected.");return}
-    p.online=true;
+    // Matching secret = the same person on a fresh connection (refresh, new tab, network change): the new one replaces the stale one.
+    if(p.online&&!p.bot){const old=conns.get(p.id);conns.delete(p.id);try{old?.close()}catch{}}
+    if(p.bot)chat.push({name:"Room",text:p.name+" is back and has taken over from the computer."});
+    p.online=true;p.bot=false; // reclaim a seat the computer was covering
    }else{
     if(state||players.length>=6){hostError(c,state?"Game already in progress. Only existing players may rejoin.":"Room is full.");return}
     p=addPlayer(name);credentials.set(p.id,secret);
    }
-   bound=p.id;conns.set(bound,c);send(c,{type:"welcome",id:bound});broadcast();return;
+   bound=p.id;conns.set(bound,c);if(msg.beats===true)liveness.set(c,{heard:true,missed:0});send(c,{type:"welcome",id:bound});broadcast();return;
   }
   if(conns.get(bound)!==c)return;
   try{handleRequest(bound,msg)}catch(e){hostError(c,e.message)}
@@ -226,6 +263,10 @@ function handleRequest(id,msg){
  if(!p)throw Error("Unknown player.");
  if(msg.type==="chat"){
   if(typeof msg.text!=="string"||!msg.text.trim())return;
+  // Rate limit: at most 5 messages per 10 seconds per player, so one client cannot flood every peer.
+  const now=Date.now(),recent=(chatTimes.get(id)||[]).filter(t=>now-t<10000);
+  if(recent.length>=5)throw Error("Slow down: too many messages. Try again in a few seconds.");
+  recent.push(now);chatTimes.set(id,recent);
   chat.push({name:p.name,text:msg.text.trim().slice(0,240)});chat=chat.slice(-80);broadcast();return;
  }
  if(!state||state.winner||paused())throw Error("Game is not ready or is paused.");
@@ -248,17 +289,19 @@ function request(msg){
 function nameInput(){const name=safeName($("name").value);if(!name)throw Error("Enter your name first.");return name}
 function status(t){$("status").textContent=t}
 function initSession(newMode,name){
- mode=newMode;myName=name;players=[];state=null;view=null;chat=[];conns=new Map();credentials=new Map();shadowId=null;counts={};settings={length:"quick",tickets:"unlimited"};revision=0;seenRevision=-1;lastHistory="";localViewer=null;awaiting=false;doubleArmed=false;clearTimeout(timeout);clearTimeout(botTimer);hintTo=null;
+ mode=newMode;myName=name;me=null;players=[];state=null;view=null;chat=[];conns=new Map();credentials=new Map();shadowId=null;counts={};settings={length:"quick",tickets:"unlimited"};revision=0;seenRevision=-1;lastHistory="";localViewer=null;awaiting=false;doubleArmed=false;clearTimeout(timeout);clearTimeout(botTimer);hintTo=null;countsCustom=false;chatTimes=new Map();clearInterval(heartbeat);heartbeat=null;
 }
 function networkAvailable(){if(typeof Peer!=="function")throw Error("PeerJS could not load. Check internet or play on this device.")}
 function makePeer(id){networkAvailable();return id?new Peer(id,{debug:0}):new Peer({debug:0})}
-function setupPeerErrors(p,hosting){
- p.on("error",e=>{if(p!==peer)return;const msg="Connection error: "+(e.type||"network")+".";if(!view)status(msg);else toast(msg);if(!hosting&&(!upstream?.open))hostLost(msg)});
+function setupPeerErrors(p,hosting,onIdTaken){
+ p.on("error",e=>{if(p!==peer)return;if(e.type==="unavailable-id"&&onIdTaken?.())return;const msg="Connection error: "+(e.type||"network")+".";if(!view)status(msg);else toast(msg);if(!hosting&&(!upstream?.open))hostLost(msg)});
  p.on("disconnected",()=>{if(p!==peer)return;toast("Signaling disconnected; retrying.");try{p.reconnect()}catch{}});
 }
-function createOnline(){
- try{const name=nameInput();networkAvailable();initSession("host",name);room=roomId();status("Creating room…");peer=makePeer(peerId(room));const p=peer;setupPeerErrors(p,true);
- p.on("open",()=>{if(p!==peer)return;me=addPlayer(name,true).id;p.on("connection",attachIncoming);status("");broadcast()});
+// If the random room code is already in use on the signaling server, try a fresh code (up to two retries).
+function createOnline(retry=0){
+ try{const name=nameInput();networkAvailable();initSession("host",name);room=roomId();status("Creating room…");peer=makePeer(peerId(room));const p=peer;
+ setupPeerErrors(p,true,()=>{if(retry>=2)return false;peer=null;p.destroy();createOnline(retry+1);return true});
+ p.on("open",()=>{if(p!==peer)return;me=addPlayer(name,true).id;p.on("connection",attachIncoming);clearInterval(heartbeat);heartbeat=setInterval(beat,5000);status("");broadcast()});
  }catch(e){status(e.message)}
 }
 function joinOnline(){
@@ -270,8 +313,8 @@ function connectClient(){
  seenRevision=-1;awaiting=false;peer=makePeer();const p=peer;setupPeerErrors(p,false);
  p.on("open",()=>{if(p!==peer)return;const c=p.connect(peerId(room),{reliable:true,serialization:"json"});upstream=c;
  const timer=setTimeout(()=>{if(c===upstream&&!c.open)hostLost("Could not reach the host. Check the room code or network.")},15000);
- c.on("open",()=>{clearTimeout(timer);send(c,{type:"hello",name:myName,secret:savedToken(room,myName)})});
- c.on("data",m=>{if(c!==upstream)return;if(m?.type==="welcome"){me=m.id;status("");closeModal()}else if(m?.type==="state")receive(m);else if(m?.type==="error"){awaiting=false;clearTimeout(timeout);if(!view)status(m.message);else toast(m.message)}});
+ c.on("open",()=>{clearTimeout(timer);send(c,{type:"hello",name:myName,secret:savedToken(room,myName),beats:true})});
+ c.on("data",m=>{if(c!==upstream)return;if(m?.type==="ping"){send(c,{type:"pong"});return}if(m?.type==="welcome"){me=m.id;status("");closeModal()}else if(m?.type==="state")receive(m);else if(m?.type==="error"){awaiting=false;clearTimeout(timeout);if(!view)status(m.message);else toast(m.message)}});
  c.on("close",()=>{if(c===upstream&&mode==="client")hostLost("The host connection was lost. Reconnect to the same room.")});
  c.on("error",()=>{if(c===upstream&&mode==="client")hostLost("WebRTC connection failed. Try reconnecting.")});
  });
@@ -292,6 +335,8 @@ const NS="http://www.w3.org/2000/svg";
 function svg(tag,attrs={},parent){const el=document.createElementNS(NS,tag);for(const[k,v]of Object.entries(attrs))el.setAttribute(k,v);if(parent)parent.append(el);return el}
 function txt(parent,text,attrs){let e=svg("text",attrs,parent);e.textContent=text;return e}
 function stationAt(id){return STATIONS[id-1]}
+// Tooltip and screen-reader label always keep the station's transport list; `extra` adds the move hint.
+function setStationText(e,extra){const id=Number(e.dataset.id),modes=MODES.filter(t=>GRAPH[id][t].length).map(t=>LABEL[t]).join(", ");e.querySelector("title").textContent="Station "+id+" · "+modes+(extra?" · "+extra:"");e.setAttribute("aria-label","Station "+id+" ("+modes+")"+(extra?", "+extra:""))}
 function drawBase(){
  const g=$("base");svg("rect",{width:1030,height:755,fill:"#e9eef2"},g);
  const shore=[...RIVER].reverse().map(p=>p.join(" ")).join(" L"), river="M"+RIVER.map(p=>p.join(" ")).join(" L");
@@ -309,16 +354,17 @@ function drawBase(){
   svg("path",{d,stroke:COLORS[type],"stroke-width":type==="taxi"?2.4:type==="ferry"?4:3.5,fill:"none","stroke-dasharray":type==="ferry"?"7 5":"none","stroke-linecap":"round",opacity:type==="taxi"?.8:.95},g);
  }
  for(const s of STATIONS){
-  const g=svg("g",{class:"station",transform:"translate("+s.x+" "+s.y+")","data-id":s.id,role:"button",tabindex:"-1","aria-label":"Station "+s.id},$("stations"));
+  const g=svg("g",{class:"station",transform:"translate("+s.x+" "+s.y+")","data-id":s.id,role:"button",tabindex:"-1","aria-disabled":"true"},$("stations"));
   const types=MODES.filter(t=>GRAPH[s.id][t].length);types.forEach((t,i)=>{let r=20+i*2.4;svg("circle",{r,fill:"none",stroke:COLORS[t],"stroke-width":2.3},g)});
   svg("circle",{r:17,fill:"#ffffff",stroke:"#64748b","stroke-width":1.3,class:"core"},g);txt(g,s.id,{class:"num",y:4.2,"text-anchor":"middle","font-size":12,"font-weight":800,fill:"#17212e","pointer-events":"none"});
-  const title=svg("title",{},g);title.textContent="Station "+s.id+" · "+types.map(t=>LABEL[t]).join(", ");
+  svg("title",{},g);setStationText(g);
   g.addEventListener("click",()=>selectStation(s.id));g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selectStation(s.id)}});
  }
 }
 drawBase();
 let box={x:0,y:0,w:1030,h:755}, pointers=new Map(), drag=null, suppressUntil=0;
-function updateBox(){$("map").setAttribute("viewBox",[box.x,box.y,box.w,box.h].join(" "))}
+// Keep the view's centre over the city so the map can never be dragged out of sight.
+function updateBox(){box.x=Math.min(Math.max(box.x,-box.w/2),1030-box.w/2);box.y=Math.min(Math.max(box.y,-box.h/2),755-box.h/2);$("map").setAttribute("viewBox",[box.x,box.y,box.w,box.h].join(" "))}
 function zoom(f,cx=.5,cy=.5){let w=Math.max(240,Math.min(1600,box.w*f)),h=w*755/1030;box.x+=(box.w-w)*cx;box.y+=(box.h-h)*cy;box.w=w;box.h=h;updateBox()}
 function mapPoint(e){const r=$("map").getBoundingClientRect();return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]}
 $("map").addEventListener("wheel",e=>{e.preventDefault();zoom(e.deltaY>0?1.13:.88,...mapPoint(e))},{passive:false});
@@ -336,11 +382,28 @@ $("zoomIn").onclick=()=>zoom(.8);$("zoomOut").onclick=()=>zoom(1.25);$("resetZoo
 $("findMe").onclick=()=>{const v=view?.game;if(!v)return;let a=v.turn===0?v.shadow:v.detectives[v.turn-1];if(!a?.pos)a=v.detectives.find(d=>d.owner===myId())||v.detectives[0];if(!a?.pos)return;const p=stationAt(a.pos),w=460,h=w*755/1030;box={x:p.x-w/2,y:p.y-h/2,w,h};updateBox()};
 function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
 function screen(id){document.querySelectorAll(".screen").forEach(e=>e.classList.toggle("active",e.id===id))}
-function ticketChip(type,n){let e=el("span",undefined,"ticket"),dot=el("i",undefined,"tdot");dot.style.background=COLORS[type];e.append(dot,LABEL[type]+" ",el("b",n>=50?"∞":String(n)));return e}
-function modal(title,body,actions){$("modalTitle").textContent=title;$("modalText").textContent=body;$("modalActions").replaceChildren();for(const [label,fn,primary]of actions){let b=el("button",label,primary?"primary":"");b.onclick=fn;$("modalActions").append(b)}$("modal").hidden=false}
-function closeModal(){$("modal").hidden=true}
+// "∞" comes from the game's ticket setting, not from the count, so Shadow's growing pile always shows its real number.
+function ticketChip(type,n,infinite){let e=el("span",undefined,"ticket"),dot=el("i",undefined,"tdot");dot.style.background=COLORS[type];e.append(dot,LABEL[type]+" ",el("b",infinite?"∞":String(n)));return e}
+// Dialog: focus moves in, Tab stays inside, Escape runs onDismiss (only for dialogs that are safe to cancel), and focus returns on close.
+let modalDismiss=null,modalReturn=null;
+function modal(title,body,actions,onDismiss=null){
+ if($("modal").hidden)modalReturn=document.activeElement;
+ modalDismiss=onDismiss;$("modalTitle").textContent=title;$("modalText").textContent=body;$("modalActions").replaceChildren();
+ for(const [label,fn,primary]of actions){let b=el("button",label,primary?"primary":"");b.onclick=fn;$("modalActions").append(b)}
+ $("modal").hidden=false;($("modalActions").querySelector(".primary")||$("modalActions").firstElementChild)?.focus();
+}
+function closeModal(){
+ const wasOpen=!$("modal").hidden;$("modal").hidden=true;modalDismiss=null;
+ if(wasOpen&&modalReturn?.isConnected&&typeof modalReturn.focus==="function")try{modalReturn.focus({preventScroll:true})}catch{}
+ if(wasOpen)modalReturn=null;
+}
+document.addEventListener("keydown",e=>{
+ if($("modal").hidden)return;
+ if(e.key==="Escape"&&modalDismiss){e.preventDefault();modalDismiss();return}
+ if(e.key==="Tab"){const items=[...$("modalActions").querySelectorAll("button")];if(!items.length)return;e.preventDefault();const i=items.indexOf(document.activeElement);items[(i+(e.shiftKey?-1:1)+items.length)%items.length].focus()}
+});
 let toastTimer;function toast(t){$("toast").textContent=t;$("toast").hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").hidden=true,3000)}
-const HELP="🎯 Goal\nDetectives: land on the same station as Shadow, or trap them.\nShadow: stay free until the last round.\n\n👆 On your turn\nTap any glowing station. The ticket is picked for you, and the small label under each station shows which one. That's all!\n\n🔍 Clues\nShadow is hidden, but everyone sees which ticket Shadow used. On gold rounds Shadow's position is revealed. Orange circles show every station Shadow could be on right now.\n\n🕶 Shadow's tricks\nBlack ticket: hides your transport and lets you take ferries. Stations you can only reach that way use it automatically; tick \"Force Black ticket\" to use it anywhere.\nDouble move: move twice in one round. Tap to switch it on, tap again to cancel; it's only used when you make your first move.\n\n🤖 Computer players\nTap \"Play vs computer\" to play solo, or \"Add computer player\" in the lobby to fill a seat. Computer detectives only know what a human detective would know.\n\n💡 Stuck?\nTap \"Suggest a move\" and the best-looking station pulses gold.\n\n💾 Playing on one device saves automatically: refresh or close the tab and pick \"Resume\" on the home screen.";
+const HELP="🎯 Goal\nDetectives: land on the same station as Shadow, or trap them.\nShadow: stay free until the last round.\n\n👆 On your turn\nTap any glowing station. The ticket is picked for you, and the small label under each station shows which one. That's all! (Shadow only: if two ordinary tickets reach the same station, such as \"Taxi/Bus\", you're asked which to use, because detectives see it.)\n\n🔍 Clues\nShadow is hidden, but everyone sees which ticket Shadow used. On gold rounds Shadow's position is revealed. Orange circles show every station Shadow could be on right now, worked out from the last sighting, the tickets used since, and where the detectives stood.\n\n🕶 Shadow's tricks\nBlack ticket: hides your transport and lets you take ferries. Stations you can only reach that way use it automatically; tick \"Force Black ticket\" to use it anywhere.\nDouble move: move twice in one round. Tap to switch it on, tap again to cancel; it's only used when you make your first move. Both legs share one round of the travel log, so the game does not get longer; on a gold round both stops are revealed.\n\n🤖 Computer players\nTap \"Play vs computer\" to play solo, or \"Add computer player\" in the lobby to fill a seat. Computer detectives only know what a human detective would know. In an online game, if a player drops out, the host can let the computer take their seat; the player takes it back by rejoining from the same browser.\n\n⌨ Keyboard\nTab moves between the stations you can reach; Enter or Space moves there. Escape closes help and other dialogs you can cancel.\n\n💡 Stuck?\nTap \"Suggest a move\" and the best-looking station pulses gold.\n\n💾 Playing on one device saves automatically: refresh or close the tab and pick \"Resume\" on the home screen.";
 function render(){
  if(!view)return;
  $("leave").hidden=false;$("connectionLabel").textContent=mode==="local"?"ONE DEVICE":view.room+" · "+(mode==="host"?"HOST":"CONNECTED");
@@ -353,7 +416,7 @@ function renderLobby(){
  $("roster").replaceChildren();for(const p of view.players){
   const row=el("div",undefined,"player"),name=el("span"),dot=el("i",undefined,"dot"+(p.online?"":" offline"));name.append(dot," "+p.name+(p.host?" (host)":""));if(p.bot)name.append(" ",el("span","🤖 CPU","bot"));row.append(name);
   if(p.id===view.shadowId)row.append(el("span","Shadow","badge"));
-  else if(host){const select=el("select");select.setAttribute("aria-label","Detective count for "+p.name);for(let i=1;i<=5;i++){let o=el("option",i+" detective"+(i===1?"":"s"));o.value=i;o.selected=Number(counts[p.id])===i;select.append(o)}select.onchange=()=>{counts[p.id]=Number(select.value);broadcast()};row.append(select)}
+  else if(host){const select=el("select");select.setAttribute("aria-label","Detective count for "+p.name);for(let i=1;i<=5;i++){let o=el("option",i+" detective"+(i===1?"":"s"));o.value=i;o.selected=Number(counts[p.id])===i;select.append(o)}select.onchange=()=>{counts[p.id]=Number(select.value);countsCustom=true;broadcast()};row.append(select)}
   else row.append(el("span",(view.counts[p.id]||0)+" detective(s)","badge"));
   if(host&&p.bot){const x=el("button","✕","x");x.setAttribute("aria-label","Remove "+p.name);x.onclick=()=>removeBot(p.id);row.append(x)}
   $("roster").append(row);
@@ -371,6 +434,8 @@ function visibleMoves(){const v=view?.game,moves=baseMoves();if(!v||v.turn!==0||
 // Auto-pick: the ticket type the mover holds most of; Black only when nothing else reaches the station.
 function pickTicket(moves,who){const score=m=>m.ticket==="black"?-1:(who.tickets[m.ticket]||0);return moves.reduce((a,b)=>score(b)>score(a)?b:a)}
 function bestMove(moves){const v=view.game;return pickTicket(moves,v.turn===0?v.shadow:v.detectives[v.turn-1])}
+// Shadow's real choices for one station: two or more ordinary tickets. (Black alone is not a reason to ask: the Force Black box covers it.)
+function choiceTickets(list){if(view?.game?.turn!==0)return [];const plain=MODES.filter(t=>list.some(m=>m.ticket===t));return plain.length>1?plain:[]}
 let tokenPos=new Map(),animFrame=0;const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function drawTokens(v,spots){
  const g=$("tokens");g.replaceChildren();
@@ -394,7 +459,8 @@ function drawTokens(v,spots){
 }
 function renderLegal(){
  const moves=visibleMoves(),dest=new Map();for(const m of moves){if(!dest.has(m.to))dest.set(m.to,[]);dest.get(m.to).push(m)}
- for(const e of $("stations").children){let id=Number(e.dataset.id),list=dest.get(id),pick=list?bestMove(list):null;e.classList.toggle("legal",!!pick);e.setAttribute("tabindex",pick?"0":"-1");e.setAttribute("aria-label","Station "+id+(pick?", move here by "+LABEL[pick.ticket]:""));e.querySelector("title").textContent="Station "+id+(pick?" · go by "+LABEL[pick.ticket]:"");let old=e.querySelector(".reach");if(old)old.remove();if(pick)txt(e,LABEL[pick.ticket],{class:"reach",y:35,"text-anchor":"middle","font-size":10,"font-weight":900,fill:pick.ticket==="black"?"#17212e":"#1d4ed8","paint-order":"stroke",stroke:"#fff","stroke-width":3,"pointer-events":"none"});
+ for(const e of $("stations").children){let id=Number(e.dataset.id),list=dest.get(id),pick=list?bestMove(list):null,choice=list?choiceTickets(list):[],word=choice.length?choice.map(t=>LABEL[t]).join("/"):pick?LABEL[pick.ticket]:"";
+  e.classList.toggle("legal",!!pick);e.setAttribute("tabindex",pick?"0":"-1");e.setAttribute("aria-disabled",String(!pick));setStationText(e,pick?(choice.length?"move here, choose "+choice.map(t=>LABEL[t]).join(" or "):"move here by "+word):"");let old=e.querySelector(".reach");if(old)old.remove();if(pick)txt(e,word,{class:"reach",y:35,"text-anchor":"middle","font-size":10,"font-weight":900,fill:pick.ticket==="black"?"#17212e":"#1d4ed8","paint-order":"stroke",stroke:"#fff","stroke-width":3,"pointer-events":"none"});
   const hinted=!!pick&&hintTo===id&&hintStamp===view?.game?.history.length;e.classList.toggle("hint",hinted);e.querySelector(".hintring")?.remove();if(hinted)svg("circle",{r:24,class:"hintring pulse"},e)}
 }
 function renderGame(){
@@ -403,8 +469,8 @@ function renderGame(){
  $("turnLabel").textContent=v.winner?v.winner.team+" win":view.paused?"Game paused":own?"Your turn · "+v.actorName:v.actorName+"'s turn";
  const revealNow=own&&isShadow&&v.reveals.includes(v.round);let detail;
  if(v.winner)detail="Shadow's full route is now shown on the map.";
- else if(view.paused)detail="Waiting for disconnected players to rejoin.";
- else if(own&&isShadow)detail=(v.doubleActive?"Double move: leg "+(v.leg+1)+" of 2. Tap a glowing station.":"Tap a glowing station to slip away. Detectives only see which ticket you used.")+(revealNow?" ⚠ This round reveals your position!":"");
+ else if(view.paused){const away=view.players.filter(p=>!p.online).map(p=>p.name);detail="Waiting for "+(away.join(", ")||"disconnected players")+" to rejoin."}
+ else if(own&&isShadow)detail=(v.doubleActive?"Double move: leg "+(v.leg+1)+" of 2. Tap a glowing station.":"Tap a glowing station to slip away. Detectives only see which ticket you used.")+(revealNow?" ⚠ This round reveals your position!"+(doubleArmed||v.doubleActive?" Both stops of the double move will be shown.":""):"");
  else if(own)detail="Tap a glowing station to move "+v.actorName+". The ticket is chosen for you.";
  else {const ap=view.players.find(p=>p.id===v.activeOwner);detail=ap?.bot?"🤖 "+ap.name+" is thinking…":"Waiting for "+(ap?.name||"player")+"…"}
  $("turnDetail").textContent=detail;$("turnDetail").className=revealNow?"warn":"";
@@ -417,12 +483,15 @@ function renderGame(){
  $("shadowActions").hidden=!shadowTurn;$("suggest").hidden=!own;
  const blackOk=shadowTurn&&baseMoves().some(m=>m.ticket==="black");
  $("black").disabled=!blackOk;if(!blackOk)$("black").checked=false;
+ // Host only: offer a computer stand-in for anyone who dropped out, so a lost connection never freezes the game for good.
+ const off=$("offlineControls"),gone=mode==="host"&&!v.winner?players.filter(p=>!p.online&&!p.host):[];off.replaceChildren();off.hidden=!gone.length;
+ if(gone.length){off.append(el("small","The game is paused. Let the computer take a seat; that player can reclaim it by rejoining.","muted"));for(const p of gone){const b=el("button","🤖 Computer plays for "+p.name);b.onclick=()=>replaceWithBot(p.id);off.append(b)}}
  $("result").hidden=!v.winner;$("backLobby").hidden=mode==="client";
  if(v.winner){$("winner").textContent=v.winner.team+" win!";$("reason").textContent=v.winner.reason;drawRoute(v.route)}
  else {clearInterval(replayTimer);if(isShadow&&v.route)drawTrail(v.route);else $("route").replaceChildren()}
  drawTokens(v,spots);renderLegal();
  $("players").replaceChildren();for(const a of [v.shadow,...v.detectives]){
-  const row=el("div",undefined,"player"),left=el("div"),label=el("strong",a.name);label.style.color=a.color;left.append(label,el("div",(view.players.find(p=>p.id===a.owner)?.name||"")+" · "+(a.pos?"Station "+a.pos:"Hidden"),"muted"));let t=el("div",undefined,"tickets");for(const [type,n]of Object.entries(a.tickets))t.append(ticketChip(type,n));row.append(left,t);$("players").append(row);
+  const row=el("div",undefined,"player"),left=el("div"),label=el("strong",a.name);label.style.color=a.color;const owner=view.players.find(p=>p.id===a.owner);left.append(label,el("div",(owner?.name||"")+(owner?.bot?" 🤖":"")+(owner&&!owner.online?" (offline)":"")+" · "+(a.pos?"Station "+a.pos:"Hidden"),"muted"));let t=el("div",undefined,"tickets");for(const [type,n]of Object.entries(a.tickets))t.append(ticketChip(type,n,a.id!=="shadow"&&v.unlimited));row.append(left,t);$("players").append(row);
  }
  $("travelLog").replaceChildren();v.log.forEach((entries,i)=>{let slot=el("div",undefined,"slot"+(v.reveals.includes(i+1)?" reveal":"")+(v.round===i+1&&!v.winner?" now":""));slot.append(el("span",String(i+1)));for(const e of entries){let leg=el("span",LABEL[e.ticket]+(e.reveal?" · "+e.reveal:""),"leg");leg.style.borderColor=COLORS[e.ticket];slot.append(leg)}$("travelLog").append(slot)});
  $("history").replaceChildren(...v.history.slice(-35).reverse().map(x=>el("div",x)));
@@ -443,8 +512,15 @@ function drawRoute(route,limit=route?.length||0){
 function selectStation(to){
  if(Date.now()<suppressUntil||!canAct())return;
  const moves=visibleMoves().filter(m=>m.to===to);if(!moves.length)return;
- const double=doubleArmed&&view.game.turn===0;doubleArmed=false;
- request({type:"move",to,ticket:bestMove(moves).ticket,double});
+ const v=view.game,go=ticket=>{if(!canAct())return;const double=doubleArmed&&view.game.turn===0;doubleArmed=false;request({type:"move",to,ticket,double})};
+ // Shadow's ticket is a clue for the detectives, so when two ordinary tickets reach a station Shadow chooses.
+ const choice=choiceTickets(moves);
+ if(choice.length){
+  const hinted=hintTo===to&&hintStamp===v.history.length&&moves.some(m=>m.ticket===hintTicket),auto=hinted?hintTicket:bestMove(moves).ticket,options=[...choice,...(moves.some(m=>m.ticket==="black")?["black"]:[])];
+  modal("Station "+to+": which ticket?","Detectives will see which ticket you use. Black hides it.",[...options.map(t=>[LABEL[t]+" · "+v.shadow.tickets[t]+" left",()=>{closeModal();go(t)},t===auto]),["Cancel",closeModal]],closeModal);
+  return;
+ }
+ go(bestMove(moves).ticket);
 }
 // ===== COMPUTER PLAYERS: they decide from a filtered view, so they know exactly what a human in that seat would =====
 // Multi-source BFS: hops from any of `from` using modes the ticket set allows (ferries need Black).
@@ -501,17 +577,18 @@ function shadowAI(v){
 function aiMove(v){return v.turn===0?shadowAI(v):detectiveAI(v)}
 function isBot(id){return !!players.find(p=>p.id===id)?.bot}
 function humans(){return players.filter(p=>!p.bot)}
-function removeBot(id){if(mode==="client"||state||!isBot(id))return;players=players.filter(p=>p.id!==id);if(shadowId===id)shadowId=players[0]?.id||null;defaultCounts();broadcast()}
+function removeBot(id){if(mode==="client"||state||!isBot(id))return;players=players.filter(p=>p.id!==id);if(shadowId===id)shadowId=players[0]?.id||null;assignCounts();broadcast()}
 // Only the authority (host or this device) runs bots, through the same request path as people.
 function scheduleBot(){
  clearTimeout(botTimer);
  if((mode!=="host"&&mode!=="local")||!state||state.winner||paused())return;
  const owner=actor(state).owner;if(!isBot(owner))return;
  botTimer=setTimeout(()=>{
-  if(!state||state.winner||paused()||actor(state).owner!==owner)return;
+  // Re-check isBot: a person may have reclaimed this seat while the computer was thinking.
+  if(!state||state.winner||paused()||actor(state).owner!==owner||!isBot(owner))return;
   const stamp=state.history.length;
   try{const m=aiMove(filteredState(state,owner));if(m){handleRequest(owner,{type:"move",to:m.to,ticket:m.ticket,double:!!m.double,stamp});return}}catch(e){console.warn("Bot move failed",e)}
-  const fallback=shadowMoves(state)[0];if(fallback)try{handleRequest(owner,{type:"move",...fallback,stamp})}catch(e){console.warn(e)}
+  const fallback=currentMoves(state)[0];if(fallback)try{handleRequest(owner,{type:"move",...fallback,stamp})}catch(e){console.warn(e)}
  },750);
 }
 // ===== SAVE & RESUME (one-device games only) =====
@@ -535,10 +612,10 @@ const SFX={move:()=>tone([520],.08,"triangle"),turn:()=>tone([660,880],.12,"sine
 function cue(v,latest,own,isShadow){if(v.winner)SFX[(v.winner.team==="Shadow")===isShadow?"win":"lose"]();else if(/spotted/.test(latest))SFX.reveal();else if(own)SFX.turn();else SFX.move()}
 function updateSoundButton(){$("sound").textContent=soundOn?"🔊":"🔇";$("sound").setAttribute("aria-label",soundOn?"Sound on":"Sound off")}
 // ===== UI / LOBBY CONTROLS =====
-$("create").onclick=createOnline;$("join").onclick=joinOnline;$("local").onclick=()=>createLocal(false);$("vsCpu").onclick=()=>createLocal(true);$("resume").onclick=resumeLocal;
-$("help").onclick=()=>{if(!$("modal").hidden)return;modal("How to play",HELP,[["Got it",closeModal,true]])};
-$("leave").onclick=()=>{if(!$("modal").hidden)return;modal("Leave the city?",mode==="host"?"Leaving will end the online room for everyone.":mode==="local"?"This ends the game on this device.":"You can reconnect to the online room from the same browser.",[["Leave",leaveRoom,true],["Cancel",closeModal]])};
-$("shadowSelect").onchange=()=>{if(mode==="client"||state)return;shadowId=$("shadowSelect").value;defaultCounts();broadcast()};
+$("create").onclick=()=>createOnline();$("join").onclick=joinOnline;$("local").onclick=()=>createLocal(false);$("vsCpu").onclick=()=>createLocal(true);$("resume").onclick=resumeLocal;
+$("help").onclick=()=>{if(!$("modal").hidden)return;modal("How to play",HELP,[["Got it",closeModal,true]],closeModal)};
+$("leave").onclick=()=>{if(!$("modal").hidden)return;modal("Leave the city?",mode==="host"?"Leaving will end the online room for everyone.":mode==="local"?"This ends the game on this device.":"You can reconnect to the online room from the same browser.",[["Leave",leaveRoom,true],["Cancel",closeModal]],closeModal)};
+$("shadowSelect").onchange=()=>{if(mode==="client"||state)return;shadowId=$("shadowSelect").value;assignCounts();broadcast()};
 $("lengthSelect").onchange=()=>{if(mode==="client"||state)return;settings.length=$("lengthSelect").value;broadcast()};
 $("ticketSelect").onchange=()=>{if(mode==="client"||state)return;settings.tickets=$("ticketSelect").value;broadcast()};
 $("addLocal").onclick=()=>{if(mode!=="local"||state)return;let n=safeName($("localName").value);if(!n||players.length>=6||players.some(p=>keyName(p.name)===keyName(n))){toast("Enter a unique name; maximum six players.");return}addPlayer(n);$("localName").value="";broadcast()};
@@ -549,7 +626,7 @@ $("start").onclick=()=>{
  if(!ds.every(p=>Number.isInteger(counts[p.id])&&counts[p.id]>=1)||sum<1||sum>5){toast("Assign between one and five detectives.");return}
  state=makeGame(players,shadowId,counts,settings);localViewer=null;lastHistory="";tokenPos.clear();box={x:0,y:0,w:1030,h:755};updateBox();broadcast();
 };
-$("copy").onclick=async()=>{const url=new URL(location.href);url.searchParams.set("room",room);try{await navigator.clipboard.writeText(url.href);toast("Invite link copied.")}catch{modal("Invite link",url.href,[["Close",closeModal,true]])}};
+$("copy").onclick=async()=>{const url=new URL(location.href);url.searchParams.set("room",room);try{await navigator.clipboard.writeText(url.href);toast("Invite link copied.")}catch{modal("Invite link",url.href,[["Close",closeModal,true]],closeModal)}};
 $("black").onchange=renderLegal;$("double").onclick=()=>{if(!canAct())return;const v=view.game;if(!doubleArmed&&!v.canDouble)return;doubleArmed=!doubleArmed;renderGame()};
 $("hints").onchange=()=>{if(view?.game)renderGame()};
 $("chatForm").onsubmit=e=>{e.preventDefault();const text=$("chatInput").value.trim();if(text&&view&&!awaiting){request({type:"chat",text});$("chatInput").value=""}};
@@ -559,11 +636,16 @@ $("addBot").onclick=()=>{if(mode==="client"||state)return;if(players.length>=6){
 $("suggest").onclick=()=>{
  if(!canAct())return;const v=view.game,legal=visibleMoves();if(!legal.length)return;
  const m=aiMove({...v,legal,doubleMoves:doubleArmed||$("black").checked?[]:(v.doubleMoves||[])});if(!m)return;
- hintTo=m.to;hintStamp=v.history.length;renderLegal();
+ hintTo=m.to;hintTicket=m.ticket;hintStamp=v.history.length;renderLegal();
  toast(m.double?"Tip: switch on Double move, then go to station "+m.to+".":"Try station "+m.to+" by "+LABEL[m.ticket]+".");
 };
 $("sound").onclick=()=>{soundOn=!soundOn;try{localStorage.setItem("shadowRun:sound",soundOn?"on":"off")}catch{}updateSoundButton();if(soundOn)SFX.move()};
-document.addEventListener("pointerdown",()=>{if(soundOn&&!audioCtx)try{audioCtx=new (window.AudioContext||window.webkitAudioContext)()}catch{}if(audioCtx?.state==="suspended")audioCtx.resume()});
+// Browsers allow audio only after a user gesture; a key press counts too, so keyboard-only players get sound.
+function unlockAudio(){if(soundOn&&!audioCtx)try{audioCtx=new (window.AudioContext||window.webkitAudioContext)()}catch{}if(audioCtx?.state==="suspended")audioCtx.resume()}
+document.addEventListener("pointerdown",unlockAudio);document.addEventListener("keydown",unlockAudio);
 updateSoundButton();refreshResume();
-const invite=new URLSearchParams(location.search).get("room");if(invite)$("roomInput").value=invite.toUpperCase().slice(0,6);
+$("roomInput").onkeydown=e=>{if(e.key==="Enter")joinOnline()};
+$("name").onkeydown=e=>{if(e.key==="Enter"&&$("roomInput").value.trim())joinOnline()};
+// Invite link: fill in the room code and put the cursor where the guest has to type next.
+const invite=new URLSearchParams(location.search).get("room");if(invite){$("roomInput").value=invite.toUpperCase().slice(0,6);$("name").focus();status("Invited to room "+$("roomInput").value+". Enter your name, then tap Join game.")}
 </script></body></html>
