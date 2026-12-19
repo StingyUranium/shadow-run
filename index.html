@@ -3,35 +3,56 @@
 <title>Shadow Run: City Chase</title>
 <script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
 <style>
-:root{color-scheme:dark;--bg:#0b111b;--panel:#111c2a;--line:#28384a;--muted:#a0b3c6;--ink:#e9f1f7;--accent:#e8ff8b;--taxi:#e6bc45;--bus:#4acb93;--underground:#f36b76;--ferry:#111827}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px system-ui,sans-serif}button,input,select{font:inherit}button{cursor:pointer;background:#203347;color:var(--ink);border:1px solid #3c5368;border-radius:9px;padding:10px 14px;font-weight:650}button:hover:not(:disabled){background:#334b60}button:disabled{opacity:.4;cursor:not-allowed}.primary{background:var(--accent);color:#15201a;border-color:var(--accent)}.primary:hover:not(:disabled){background:#d6e97d}input,select{background:#0c1622;border:1px solid #34495d;border-radius:8px;color:var(--ink);padding:10px;min-width:0}h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,6vw,65px);line-height:.98;letter-spacing:-.06em}h2{font-size:21px}h3{font-size:14px;letter-spacing:.02em}p{line-height:1.6;color:var(--muted)}small,.muted{color:var(--muted)}.hidden,[hidden]{display:none!important}.top{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;border-bottom:1px solid var(--line);gap:12px}.brand{font-weight:850;letter-spacing:-.05em;font-size:21px}.brand span{color:var(--accent)}.badge{border:1px solid var(--line);padding:6px 9px;border-radius:999px;font-size:12px;color:var(--muted)}.home{min-height:calc(100vh - 64px);display:grid;place-items:center;padding:18px;background:radial-gradient(ellipse at 75% 30%,#163a36 0,transparent 66%)}.hero{width:min(880px,100%);display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}.hero>div:first-child{display:grid;gap:18px}.eyebrow{font-size:11px;letter-spacing:.2em;color:var(--accent);font-weight:800}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:13px}.form{display:grid;gap:10px}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.row>*{min-width:0}.grow{flex:1}.warning{color:#ffce89}.lobby{max-width:760px;margin:30px auto;padding:15px;display:grid;gap:16px}.room{font-size:36px;font-weight:900;letter-spacing:.15em;color:var(--accent)}.player{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.dot{width:9px;height:9px;border-radius:50%;display:inline-block;background:#59dca0}.offline{background:#ff886a}.game{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,350px);gap:12px;padding:12px;min-height:calc(100vh - 64px)}.mapcard{display:flex;flex-direction:column;min-height:70vh;padding:0;overflow:hidden;position:relative}.mapheader{padding:12px 15px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.mapwrap{flex:1;min-height:430px;position:relative;background:#172c36;overflow:hidden}svg{display:block;width:100%;height:100%;min-height:430px;touch-action:none;user-select:none}.mapfooter{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 15px;font-size:12px}.legend{display:inline-flex;gap:5px;align-items:center}.swatch{width:20px;height:4px;border-radius:4px}.mapbuttons{position:absolute;right:12px;bottom:12px;display:grid;gap:5px}.mapbuttons button{font-size:16px;padding:6px 12px;background:#0e1c2a}.station{cursor:default}.station.legal{cursor:pointer}.station.legal .core{stroke:var(--accent);stroke-width:4;filter:drop-shadow(0 0 5px #dfff80)}.station.legal:hover .core{fill:#dfff80}.station.legal:hover text{fill:#111}.side{display:flex;flex-direction:column;gap:10px}.side .card{padding:13px;gap:9px}.turn{color:var(--accent);font-size:19px;font-weight:800}.ticket{display:inline-flex;align-items:center;gap:4px;border:1px solid #34495e;border-radius:6px;padding:3px 6px;font-size:11px}.counter{color:#131a1f;font-weight:900;padding:2px 5px;border-radius:3px}.tickets{display:flex;gap:4px;flex-wrap:wrap}.log{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}.slot{min-height:45px;border:1px solid #314455;border-radius:6px;padding:4px;font-size:10px;color:var(--muted);overflow-wrap:anywhere}.slot.reveal{border-color:#d2a855}.slot.now{background:#243a43}.leg{font-weight:800;font-size:10px;display:block;margin-top:2px}.feed{max-height:125px;overflow:auto;display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:12px;overflow-wrap:anywhere}.feed div{border-bottom:1px solid #263747;padding:4px 0}.modal{position:fixed;inset:0;background:#060b12dc;z-index:8;display:grid;place-items:center;padding:16px}.modal .card{width:min(420px,100%)}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);max-width:90%;padding:12px 18px;background:#263e4c;border:1px solid #526f80;border-radius:10px;z-index:20;color:#fff;box-shadow:0 10px 40px #0007}.result{border-color:var(--accent)}.result h2{color:var(--accent)}.map-label{font-size:22px;font-weight:900;letter-spacing:3px;fill:#829d9f;opacity:.45;pointer-events:none}.map-caption{font-size:11px;fill:#8fb8c2;letter-spacing:3px}.actions{display:grid;gap:8px}#status{min-height:20px;color:#ffcf8a}.screen{display:none}.screen.active{display:block}.screen.home.active{display:grid}.screen.game.active{display:grid}.screen.lobby.active{display:grid}
-@media(max-width:800px){.hero{grid-template-columns:1fr;gap:24px}.game{grid-template-columns:1fr}.mapcard{min-height:55vh}.mapwrap,svg{min-height:400px}.top{padding:12px}.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.side>.card:first-child,.side>.card:last-child{grid-column:1/-1}}@media(max-width:480px){.side{display:flex}.mapwrap,svg{min-height:330px}.mapcard{min-height:0}.hero{gap:20px}}
+:root{color-scheme:light;--bg:#f4f6fa;--panel:#fff;--line:#dde3ec;--muted:#5b6b7d;--ink:#17212e;--accent:#2563eb;--accent-soft:#dbeafe;--taxi:#e0a100;--bus:#16a374;--underground:#e5484d;--ferry:#1e3a8a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px system-ui,sans-serif}button,input,select{font:inherit}button{cursor:pointer;background:#eef2f7;color:var(--ink);border:1px solid #cdd6e1;border-radius:9px;padding:10px 14px;font-weight:650}button:hover:not(:disabled){background:#e2e8f0}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--accent);color:#fff;border-color:var(--accent)}.primary:hover:not(:disabled){background:#1d4ed8}input,select{background:#fff;border:1px solid #cdd6e1;border-radius:8px;color:var(--ink);padding:10px;min-width:0}h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,6vw,65px);line-height:.98;letter-spacing:-.06em}h2{font-size:21px}h3{font-size:14px;letter-spacing:.02em}p{line-height:1.6;color:var(--muted)}small,.muted{color:var(--muted)}.hidden,[hidden]{display:none!important}.top{display:flex;align-items:center;justify-content:space-between;padding:12px 22px;border-bottom:1px solid var(--line);gap:12px;background:#fff}.brand{font-weight:850;letter-spacing:-.05em;font-size:21px}.brand span{color:var(--accent)}.badge{border:1px solid var(--line);padding:6px 9px;border-radius:999px;font-size:12px;color:var(--muted);background:#fff}.home{min-height:calc(100vh - 64px);display:grid;place-items:center;padding:18px;background:radial-gradient(ellipse at 75% 30%,#dbeafe 0,transparent 66%)}.hero{width:min(880px,100%);display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}.hero>div:first-child{display:grid;gap:18px}.eyebrow{font-size:11px;letter-spacing:.2em;color:var(--accent);font-weight:800}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:13px;box-shadow:0 1px 3px #0f172a10}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.row>*{min-width:0}.grow{flex:1}.field{display:grid;gap:5px;font-size:12px;color:var(--muted)}.lobby{max-width:760px;margin:30px auto;padding:15px;display:grid;gap:16px}.room{font-size:36px;font-weight:900;letter-spacing:.15em;color:var(--accent)}.player{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.dot{width:9px;height:9px;border-radius:50%;display:inline-block;background:#16a34a}.offline{background:#ef4444}.game{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,350px);gap:12px;padding:12px;min-height:calc(100vh - 64px)}.mapcard{display:flex;flex-direction:column;min-height:70vh;padding:0;overflow:hidden;position:relative}.mapheader{padding:12px 15px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.mapwrap{flex:1;min-height:430px;position:relative;background:#e9eef2;overflow:hidden}svg{display:block;width:100%;height:100%;min-height:430px;touch-action:none;user-select:none}.mapfooter{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 15px;font-size:12px}.legend{display:inline-flex;gap:5px;align-items:center}.swatch{width:20px;height:4px;border-radius:4px}.mapbuttons{position:absolute;right:12px;bottom:12px;display:grid;gap:5px}.mapbuttons button{font-size:15px;padding:6px 12px;background:#fff;box-shadow:0 1px 4px #0f172a22}.station{cursor:default}.station.legal{cursor:pointer}.station.legal .core{stroke:var(--accent);stroke-width:4;fill:var(--accent-soft);filter:drop-shadow(0 0 4px #60a5fa)}.station.legal:hover .core{fill:var(--accent)}.station.legal:hover .num{fill:#fff}.side{display:flex;flex-direction:column;gap:10px}.side .card{padding:13px;gap:9px}.turn{color:var(--accent);font-size:19px;font-weight:800}.yourturn{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}.ticket{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:6px;padding:3px 6px;font-size:11px}.tdot{width:9px;height:9px;border-radius:50%;display:inline-block}.tickets{display:flex;gap:4px;flex-wrap:wrap}.log{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}.slot{min-height:45px;border:1px solid var(--line);border-radius:6px;padding:4px;font-size:10px;color:var(--muted);overflow-wrap:anywhere}.slot.reveal{border-color:#d97706;background:#fffbeb}.slot.now{background:#eff6ff;border-color:var(--accent)}.leg{font-weight:800;font-size:10px;display:block;margin-top:2px;border-left:3px solid;padding-left:3px;color:var(--ink)}.feed{max-height:125px;overflow:auto;display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:12px;overflow-wrap:anywhere}.feed div{border-bottom:1px solid #eef1f5;padding:4px 0}.modal{position:fixed;inset:0;background:#0f172a80;z-index:8;display:grid;place-items:center;padding:16px}.modal .card{width:min(440px,100%);max-height:90vh;overflow:auto}#modalText{white-space:pre-line}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);max-width:90%;padding:12px 18px;background:#17212e;border-radius:10px;z-index:20;color:#fff;box-shadow:0 10px 40px #0f172a40}.result{border-color:var(--accent)}.result h2{color:var(--accent)}.map-label{font-size:22px;font-weight:900;letter-spacing:3px;fill:#94a3b8;opacity:.6;pointer-events:none}.map-caption{font-size:11px;fill:#3b6f93;letter-spacing:3px}.actions{display:grid;gap:8px}.warn{color:#b45309;font-weight:700}#status{min-height:20px;color:#b45309}.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 1.4s ease-out infinite;pointer-events:none}@keyframes pulse{from{transform:scale(1);opacity:.8}to{transform:scale(2.4);opacity:0}}.screen{display:none}.screen.active{display:block}.screen.home.active{display:grid}.screen.game.active{display:grid}.screen.lobby.active{display:grid}
+@media(max-width:800px){.hero{grid-template-columns:1fr;gap:24px}.game{grid-template-columns:1fr}.mapcard{min-height:55vh}.mapwrap,svg{min-height:400px}.top{padding:10px 12px}.side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.side>.card:first-child,.side>.card:last-child{grid-column:1/-1}}@media(max-width:480px){.side{display:flex}.mapwrap,svg{min-height:330px}.mapcard{min-height:0}.hero{gap:20px}}
 </style></head><body>
-<header class="top"><div class="brand">SHADOW<span> / </span>RUN</div><div class="row"><span class="badge" id="connectionLabel">CITY CHASE</span><button id="leave" hidden>Leave</button></div></header>
-<section id="home" class="screen home active"><div class="hero"><div><div class="eyebrow">01 / THE PURSUIT</div><h1>Shadow Run:<br>City Chase</h1><p>One fugitive. A city of 108 stations. Five detectives at most. Follow the trail, close the exits, or disappear before dawn.</p><p>2–6 players · 24 rounds · WebRTC or local hot-seat</p></div><div class="card"><h2>Enter the city</h2><label for="name">Your name</label><input id="name" maxlength="24" autocomplete="nickname" placeholder="Agent name"><button class="primary" id="create">Create game</button><div class="row"><input class="grow" id="roomInput" maxlength="6" placeholder="ROOM CODE" autocomplete="off"><button id="join">Join game</button></div><button id="local">Hot-seat / local mode</button><p>Online play requires internet and a working WebRTC connection. The host knows the fugitive's position; for fair play, make the fugitive the host.</p><div id="status" aria-live="polite"></div></div></div></section>
-<section id="lobby" class="screen lobby"><div class="card"><div class="row"><h2 class="grow">Briefing room</h2><span class="badge" id="lobbyMode"></span></div><div class="room" id="roomCode"></div><div class="row"><button id="copy">Copy invite link</button><small id="lobbyHint"></small></div></div><div class="card"><h3>Players & assignments</h3><div id="roster"></div><div id="hostControls" class="actions"><div class="row"><input class="grow" id="localName" maxlength="24" placeholder="Add local player"><button id="addLocal">Add</button></div><label for="shadowSelect">Fugitive (Shadow)</label><select id="shadowSelect"></select><p>Assign 1–5 total detectives among the remaining players. A player can command multiple detectives.</p><button class="primary" id="start">Start game</button></div><p id="lobbyInfo"></p></div><div class="card"><h3>Field guide</h3><p>Taxi connects every station; buses and underground trains reach farther. Detectives cannot use ferries or share stations. Shadow reveals at rounds 3, 8, 13, 18 and 24. Capture Shadow or block every escape route.</p></div></section>
-<section id="game" class="screen game"><div class="card mapcard"><div class="mapheader"><div><h2>Harborlight City</h2><small id="mapHint">Select a highlighted station to move.</small></div><span class="badge" id="mapRound"></span></div><div class="mapwrap"><svg id="map" viewBox="0 0 1030 755" role="img" aria-label="Harborlight City transit map"><g id="base"></g><g id="stations"></g><g id="route"></g><g id="tokens"></g></svg><div class="mapbuttons"><button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="resetZoom">Fit</button></div></div><div class="mapfooter"><span class="legend"><i class="swatch" style="background:var(--taxi)"></i>Taxi</span><span class="legend"><i class="swatch" style="background:var(--bus)"></i>Bus</span><span class="legend"><i class="swatch" style="background:var(--underground)"></i>Underground</span><span class="legend"><i class="swatch" style="background:#111827;border:1px solid #9eb5c8"></i>Ferry</span><span class="legend">◎ Last seen</span></div></div><aside class="side"><div class="card"><small id="roundLabel"></small><div class="turn" id="turnLabel"></div><p id="turnDetail"></p><div class="actions" id="shadowActions"><label><input type="checkbox" id="black"> Use Black ticket</label><button id="double">Play double move</button></div><div id="result" class="card result" hidden><h2 id="winner"></h2><p id="reason"></p><button id="replay">Replay route</button><button id="backLobby">Return to lobby</button></div></div><div class="card"><h3>Field team</h3><div id="players"></div></div><div class="card"><h3>Shadow travel log</h3><div class="log" id="travelLog"></div><small>Gold border = mandatory reveal. A double move shares its round slot.</small></div><div class="card"><h3>Move history</h3><div class="feed" id="history"></div></div><div class="card"><h3>Team channel</h3><div class="feed" id="chat"></div><form class="row" id="chatForm"><input id="chatInput" class="grow" maxlength="240" placeholder="Send a message"><button>Send</button></form></div></aside></section>
+<header class="top"><div class="brand">SHADOW<span> / </span>RUN</div><div class="row"><button id="help">How to play</button><span class="badge" id="connectionLabel">CITY CHASE</span><button id="leave" hidden>Leave</button></div></header>
+<section id="home" class="screen home active"><div class="hero"><div><div class="eyebrow">01 / THE PURSUIT</div><h1>Shadow Run:<br>City Chase</h1><p>One fugitive. A river city of 108 stations. Up to five detectives. Tap a glowing station to move — that's it.</p><p>2–6 players · quick or full game · online or one shared device</p></div><div class="card"><h2>Enter the city</h2><label for="name">Your name</label><input id="name" maxlength="24" autocomplete="nickname" placeholder="Agent name"><button class="primary" id="create">Create online game</button><div class="row"><input class="grow" id="roomInput" maxlength="6" placeholder="ROOM CODE" autocomplete="off"><button id="join">Join game</button></div><button id="local">Play on this device</button><p>Online play needs internet and WebRTC. The host's device holds the fugitive's real position, so for fair play let the fugitive host.</p><div id="status" aria-live="polite"></div></div></div></section>
+<section id="lobby" class="screen lobby"><div class="card"><div class="row"><h2 class="grow">Briefing room</h2><span class="badge" id="lobbyMode"></span></div><div class="room" id="roomCode"></div><div class="row"><button id="copy">Copy invite link</button><small id="lobbyHint"></small></div></div><div class="card"><h3>Players & assignments</h3><div id="roster"></div><div id="hostControls" class="actions"><div class="row"><input class="grow" id="localName" maxlength="24" placeholder="Add local player"><button id="addLocal">Add</button></div><label class="field">Fugitive (Shadow)<select id="shadowSelect"></select></label><div class="row"><label class="field grow">Game length<select id="lengthSelect"><option value="quick">Quick · 12 rounds</option><option value="full">Full · 24 rounds</option></select></label><label class="field grow">Detective tickets<select id="ticketSelect"><option value="unlimited">Unlimited (easy)</option><option value="limited">Limited (classic)</option></select></label></div><p>Give the other players 1–5 detectives in total. One player can control several.</p><button class="primary" id="start">Start game</button></div><p id="lobbyInfo"></p></div><div class="card"><h3>Quick guide</h3><p>Tap a glowing station to move; the ticket is chosen for you. Detectives win by landing on Shadow or trapping them. Shadow wins by staying free until the last round. Shadow's position is revealed on gold rounds, and orange circles show everywhere Shadow could be. Detectives can't use ferries or share a station.</p></div></section>
+<section id="game" class="screen game"><div class="card mapcard"><div class="mapheader"><div><h2>Harborlight City</h2><small id="mapHint">Tap a glowing station to move.</small></div><span class="badge" id="mapRound"></span></div><div class="mapwrap"><svg id="map" viewBox="0 0 1030 755" role="img" aria-label="Harborlight City transit map"><g id="base"></g><g id="stations"></g><g id="route"></g><g id="tokens"></g></svg><div class="mapbuttons"><button id="findMe" aria-label="Find active piece">◎ Find</button><button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="resetZoom">Fit</button></div></div><div class="mapfooter"><span class="legend"><i class="swatch" style="background:var(--taxi)"></i>Taxi</span><span class="legend"><i class="swatch" style="background:var(--bus)"></i>Bus</span><span class="legend"><i class="swatch" style="background:var(--underground)"></i>Tube</span><span class="legend"><i class="swatch" style="background:var(--ferry)"></i>Ferry</span><span class="legend" style="color:#b45309">◎ Last seen</span><label class="legend" style="color:#c2410c"><input type="checkbox" id="hints" checked> Show where Shadow could be</label></div></div><aside class="side"><div class="card" id="turnCard"><small id="roundLabel"></small><div class="turn" id="turnLabel"></div><p id="turnDetail"></p><div class="actions" id="shadowActions"><label><input type="checkbox" id="black"> Force Black ticket (hides your transport)</label><button id="double">Double move (move twice this round)</button></div><div id="result" class="card result" hidden><h2 id="winner"></h2><p id="reason"></p><button id="replay">Replay Shadow's route</button><button id="backLobby">Return to lobby</button></div></div><div class="card"><h3>Field team</h3><div id="players"></div></div><div class="card"><h3>Shadow travel log</h3><div class="log" id="travelLog"></div><small>Gold = Shadow is revealed that round. A double move shares one slot.</small></div><div class="card"><h3>Move history</h3><div class="feed" id="history"></div></div><div class="card"><h3>Team channel</h3><div class="feed" id="chat"></div><form class="row" id="chatForm"><input id="chatInput" class="grow" maxlength="240" placeholder="Send a message"><button>Send</button></form></div></aside></section>
 <div id="modal" class="modal" hidden><div class="card"><h2 id="modalTitle"></h2><p id="modalText"></p><div id="modalActions" class="actions"></div></div></div><div id="toast" class="toast" hidden role="status"></div>
 <script>
 "use strict";
-// ===== MAP DATA: original 108-station city, fixed coordinates =====
-const coordinates=[[65,80],[157,68],[243,53],[320,59],[392,77],[464,77],[543,59],[630,53],[723,69],[814,80],[899,68],[975,53],[79,155],[155,137],[227,129],[300,144],[379,157],[467,147],[560,130],[651,135],[735,153],[810,154],[881,137],[955,130],[61,225],[135,208],[216,211],[304,229],[397,232],[488,215],[570,206],[645,220],[716,234],[790,225],[872,208],[962,211],[52,294],[142,283],[235,295],[324,310],[406,303],[479,286],[551,287],[626,305],[709,310],[799,293],[892,283],[981,296],[72,364],[161,363],[241,381],[314,387],[385,372],[461,360],[545,371],[637,387],[729,381],[817,363],[896,363],[969,381],[76,437],[149,447],[220,463],[297,460],[382,441],[474,439],[566,457],[653,465],[731,450],[803,437],[875,447],[953,464],[55,515],[133,532],[219,542],[311,529],[403,514],[489,523],[566,540],[638,537],[710,519],[789,516],[877,532],[969,542],[56,598],[149,616],[240,616],[325,598],[401,592],[472,608],[545,619],[625,607],[714,592],[806,599],[897,616],[980,615],[77,683],[161,696],[236,686],[307,669],[381,674],[462,692],[551,693],[644,676],[734,669],[816,684],[890,696],[961,685]];
+// ===== MAP DATA: original 108-station Harborlight City, deterministic layout =====
+// A river splits the city: north bank = stations 1–60, south bank = 61–108.
+const RIVER=[[-40,430],[140,385],[320,430],[500,372],[690,418],[870,360],[1070,395]];
+function riverY(x){for(let i=1;i<RIVER.length;i++){const a=RIVER[i-1],b=RIVER[i];if(x<=b[0])return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])}return RIVER[RIVER.length-1][1]}
+function seeded(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const jitter=seeded(1879); // integer PRNG: identical map in every browser, host and client alike
+const ROWS=[44,110,176,240,"N","S",553,623,691], coordinates=[];
+ROWS.forEach((row,r)=>{
+ const shifted=r===1||r===3||r===6||r===8;
+ for(let k=0;k<12;k++){
+  const x=Math.round((shifted?100:60)+80*k+jitter()*20-10);
+  const y=row==="N"?Math.round(riverY(x)-64):row==="S"?Math.round(riverY(x)+66):Math.round(row+(r===3?0:jitter()*10-5));
+  coordinates.push([x,y]);
+ }
+});
 const STATIONS=coordinates.map(([x,y],i)=>({id:i+1,x,y}));
 const N=STATIONS.length, MODES=["taxi","bus","underground","ferry"];
-const COLORS={taxi:"#e6bc45",bus:"#4acb93",underground:"#f36b76",ferry:"#111827",black:"#a7b1c0",double:"#c5a6ff"};
-const LABEL={taxi:"Taxi",bus:"Bus",underground:"Underground",ferry:"Ferry",black:"Black",double:"Double"};
-const TEAM=["#56acff","#ff8d5e","#d6a6ff","#65e4bc","#f4cc67"];
+const COLORS={taxi:"#e0a100",bus:"#16a374",underground:"#e5484d",ferry:"#1e3a8a",black:"#475569",double:"#7c3aed"};
+const LABEL={taxi:"Taxi",bus:"Bus",underground:"Tube",ferry:"Ferry",black:"Black",double:"Double"};
+const TEAM=["#2563eb","#ea580c","#9333ea","#0d9488","#ca8a04"];
 const GRAPH=Object.fromEntries(STATIONS.map(s=>[s.id,Object.fromEntries(MODES.map(m=>[m,[]]))]));
 const EDGES=[];
 function link(a,b,type){if(a===b||!GRAPH[a]||!GRAPH[b]||GRAPH[a][type].includes(b))return;GRAPH[a][type].push(b);GRAPH[b][type].push(a);EDGES.push({a,b,type})}
 function line(type,ids){for(let i=1;i<ids.length;i++)link(ids[i-1],ids[i],type)}
-// Dense neighborhood streets, with intentional gaps in vertical cross-streets.
-for(let r=0;r<9;r++)for(let c=0;c<12;c++){let n=r*12+c+1;if(c<11)link(n,n+1,"taxi");if(r<8&&(c===0||c===11||(r+c)%3!==1))link(n,n+12,"taxi")}
-// Transit corridors, 45 distinct bus stops and 14 underground hubs.
-[[1,4,7,10,12,36,60,84,108],[13,16,19,22,24,48,72,96],[25,28,31,34,36],[37,40,43,46,48],[49,52,55,58,60],[61,64,67,70,72],[73,76,79,82,84],[85,88,91,94,96],[97,100,103,106,108],[4,28,52,76,100],[10,34,58,82,106],[19,43,67,91]].forEach(x=>line("bus",x));
-[[4,22,43,67,91,106],[13,34,55,76,97],[22,48,70,91],[4,60,106]].forEach(x=>line("underground",x));
-[[29,77],[33,81],[46,94]].forEach(x=>link(...x,"ferry"));
-const STARTS=[1,6,12,14,22,26,32,36,38,45,49,57,60,63,71,75,83,85,96,97,103,108];
-const REVEALS=new Set([3,8,13,18,24]);
+const bank=s=>s.y<riverY(s.x)?0:1;
+const dist2=(a,b)=>(a.x-b.x)**2+(a.y-b.y)**2;
+// Streets: a relative-neighbourhood graph on each bank gives an irregular, planar, connected street web.
+for(const a of STATIONS)for(const b of STATIONS){
+ if(a.id>=b.id||bank(a)!==bank(b))continue;
+ const ab=dist2(a,b);if(ab>130*130)continue;
+ if(STATIONS.some(c=>c!==a&&c!==b&&bank(c)===bank(a)&&Math.max(dist2(a,c),dist2(b,c))<ab))continue;
+ link(a.id,b.id,"taxi");
+}
+[[50,62],[53,65],[56,68],[59,71]].forEach(([a,b])=>link(a,b,"taxi")); // four road bridges
+[[2,5,8,11],[25,26,29,32,35,36],[50,53,56,59],[61,62,65,68,71,72],[86,89,92,95],[97,101,104,108],
+ [2,26,50,62,86,97],[5,29,53,65,89,101],[8,32,56,68,92,104],[11,35,59,71,95,108],[1,15,41,53]].forEach(x=>line("bus",x));
+[[2,29,68,95,108],[11,21,32,65,97],[26,18,35],[86,103,95]].forEach(x=>line("underground",x));
+[[49,64],[54,70],[58,72]].forEach(x=>link(...x,"ferry"));
+const STARTS=[3,7,10,14,20,23,27,31,38,44,47,51,57,63,67,74,77,82,87,93,99,106];
+const GAME_MODES={quick:{rounds:12,reveals:[3,6,9,12]},full:{rounds:24,reveals:[3,8,13,18,24]}};
 const clone=x=>JSON.parse(JSON.stringify(x));
 const randomIndex=n=>{const v=new Uint32Array(1);crypto.getRandomValues(v);return v[0]%n};
 function shuffled(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=randomIndex(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -48,9 +69,9 @@ function getLegalMoves(s,p=actor(s)){
  return out;
 }
 function checkWin(s){
- if(s.detectives.some(d=>d.pos===s.shadow.pos))return {team:"Detectives",reason:"The fugitive was captured."};
- if(s.round>24)return {team:"Shadow",reason:"Shadow survived all 24 rounds."};
- if(s.turn===0&&!getLegalMoves(s,s.shadow).length)return {team:"Detectives",reason:"Shadow has no legal escape."};
+ if(s.detectives.some(d=>d.pos===s.shadow.pos))return {team:"Detectives",reason:"Shadow was caught!"};
+ if(s.round>s.maxRound)return {team:"Shadow",reason:"Shadow stayed free for all "+s.maxRound+" rounds."};
+ if(s.turn===0&&!getLegalMoves(s,s.shadow).length)return {team:"Detectives",reason:"Shadow was trapped with nowhere to go."};
  if(s.detectives.every(d=>!getLegalMoves(s,d).length))return {team:"Shadow",reason:"Every detective is stuck."};
  return null;
 }
@@ -63,26 +84,24 @@ function settle(s){
  }
  return s;
 }
+function secondLegOk(s,m){const p=clone(s.shadow);p.pos=m.to;p.tickets[m.ticket]--;return getLegalMoves(s,p).length>0}
 function getDoubleMoves(s){
  if(s.turn!==0||s.leg!==0||s.doubleActive||s.shadow.tickets.double<1||s.winner)return [];
- return getLegalMoves(s).filter(m=>{let p=clone(s.shadow);p.pos=m.to;p.tickets[m.ticket]--;return getLegalMoves(s,p).length>0});
+ return getLegalMoves(s).filter(m=>secondLegOk(s,m));
 }
+function shadowMoves(s){let moves=getLegalMoves(s);if(s.turn===0&&s.doubleActive&&s.leg===0)moves=moves.filter(m=>secondLegOk(s,m));return moves}
 function applyMove(s,request){
  if(s.winner)throw Error("Game has ended.");
  if(!Number.isInteger(request.to)||typeof request.ticket!=="string")throw Error("Invalid move.");
- let moves=getLegalMoves(s);
- if(s.turn===0&&s.doubleActive&&s.leg===0){
-  // A double must have a second legal leg after the first.
-  moves=moves.filter(m=>{let p=clone(s.shadow);p.pos=m.to;p.tickets[m.ticket]--;return getLegalMoves(s,p).length>0});
- }
+ const moves=shadowMoves(s);
  if(!moves.some(m=>m.to===request.to&&m.ticket===request.ticket))throw Error("That route or ticket is not legal.");
  const n=clone(s),p=actor(n),{to,ticket}=request;
  p.pos=to;p.tickets[ticket]--;
  if(n.turn===0){
-  const reveal=REVEALS.has(n.round), entry={ticket};
+  const reveal=n.reveals.includes(n.round), entry={ticket};
   if(reveal){entry.reveal=to;n.lastSeen=to}
   n.log[n.round-1].push(entry);n.route.push({round:n.round,leg:n.leg+1,pos:to,ticket});
-  n.history.push("Shadow used "+LABEL[ticket]+(reveal?" and revealed at "+to:"."));
+  n.history.push("Shadow used "+LABEL[ticket]+(reveal?" and was spotted at "+to+"!":"."));
   if(n.doubleActive&&n.leg===0){n.leg=1;return settle(n)}
   n.turn=1;n.leg=0;n.doubleActive=false;
  }else{
@@ -95,14 +114,14 @@ function activateDouble(s){
  if(!getDoubleMoves(s).length)throw Error("No legal double move is available.");
  const n=clone(s);n.doubleActive=true;n.shadow.tickets.double--;n.history.push("Shadow activated a double move.");return n;
 }
-function makeGame(players,shadowId,counts){
- const starts=shuffled(STARTS), detectives=[];
+function makeGame(players,shadowId,counts,opts){
+ const cfg=GAME_MODES[opts.length]||GAME_MODES.quick, unlimited=opts.tickets!=="limited", starts=shuffled(STARTS), detectives=[];
  for(const p of players)if(p.id!==shadowId)for(let i=0;i<counts[p.id];i++){
   const k=detectives.length;
-  detectives.push({id:"d"+k,owner:p.id,name:"Detective "+["Blue","Amber","Violet","Mint","Gold"][k],pos:starts.pop(),color:TEAM[k],tickets:{taxi:10,bus:8,underground:4}});
+  detectives.push({id:"d"+k,owner:p.id,name:"Detective "+["Blue","Orange","Violet","Teal","Gold"][k],pos:starts.pop(),color:TEAM[k],tickets:unlimited?{taxi:99,bus:99,underground:99}:{taxi:10,bus:8,underground:4}});
  }
- const shadow={id:"shadow",owner:shadowId,name:"Shadow",pos:starts.pop(),color:"#f6f6f6",tickets:{taxi:4,bus:3,underground:3,black:detectives.length,double:2}};
- return settle({round:1,turn:0,leg:0,doubleActive:false,shadow,detectives,log:Array.from({length:24},()=>[]),lastSeen:null,route:[{round:0,leg:0,pos:shadow.pos}],history:["The chase begins."],winner:null});
+ const shadow={id:"shadow",owner:shadowId,name:"Shadow",pos:starts.pop(),color:"#17212e",tickets:{taxi:4,bus:3,underground:3,black:detectives.length,double:2}};
+ return settle({round:1,maxRound:cfg.rounds,reveals:[...cfg.reveals],turn:0,leg:0,doubleActive:false,shadow,detectives,log:Array.from({length:cfg.rounds},()=>[]),lastSeen:null,route:[{round:0,leg:0,pos:shadow.pos}],history:["The chase begins."],winner:null});
 }
 // SECURITY BOUNDARY: only this host holds the authoritative state.
 // The host can inspect it in DevTools. Ideally Shadow should host.
@@ -111,14 +130,18 @@ function filteredState(s,id){
  const isShadow=s.shadow.owner===id, current=actor(s);
  const shadow={id:"shadow",owner:s.shadow.owner,name:"Shadow",color:s.shadow.color,tickets:clone(s.shadow.tickets)};
  if(isShadow||s.winner)shadow.pos=s.shadow.pos;
- let legal=[];
- if(current?.owner===id&&!s.winner){
-  legal=getLegalMoves(s);
-  if(s.turn===0&&s.doubleActive&&s.leg===0)legal=legal.filter(m=>{let p=clone(s.shadow);p.pos=m.to;p.tickets[m.ticket]--;return getLegalMoves(s,p).length>0});
- }
- const v={round:Math.min(s.round,24),turn:s.turn,leg:s.leg,doubleActive:s.doubleActive,shadow,detectives:clone(s.detectives),log:clone(s.log),lastSeen:s.lastSeen,history:[...s.history],winner:s.winner?clone(s.winner):null,legal,canDouble:isShadow&&current.owner===id&&getDoubleMoves(s).length>0,activeOwner:current.owner,actorName:current.name};
+ const legal=current?.owner===id&&!s.winner?shadowMoves(s):[];
+ const v={round:Math.min(s.round,s.maxRound),maxRound:s.maxRound,reveals:[...s.reveals],turn:s.turn,leg:s.leg,doubleActive:s.doubleActive,shadow,detectives:clone(s.detectives),log:clone(s.log),lastSeen:s.lastSeen,history:[...s.history],winner:s.winner?clone(s.winner):null,legal,canDouble:isShadow&&current.owner===id&&getDoubleMoves(s).length>0,activeOwner:current.owner,actorName:current.name};
  if(s.winner)v.route=clone(s.route);
  return v;
+}
+// Public-information deduction: every station Shadow could be on, from the last sighting and tickets since.
+function possibleSpots(v){
+ const flat=[];v.log.forEach(entries=>entries.forEach(e=>flat.push(e)));
+ let set=new Set(STARTS),from=0;
+ for(let i=flat.length-1;i>=0;i--)if(flat[i].reveal!=null){set=new Set([flat[i].reveal]);from=i+1;break}
+ for(let i=from;i<flat.length;i++){const t=flat[i].ticket,next=new Set();for(const s of set)for(const m of (t==="black"?MODES:[t]))for(const n of GRAPH[s][m])next.add(n);set=next}
+ const occupied=new Set(v.detectives.map(d=>d.pos));return [...set].filter(s=>!occupied.has(s));
 }
 // ===== NETWORK: one authority, per-recipient views, authenticated reconnection =====
 const $=id=>document.getElementById(id);
@@ -126,14 +149,14 @@ const safeName=s=>typeof s==="string"?s.trim().slice(0,24):"";
 const keyName=s=>s.toLocaleLowerCase();
 const token=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join("");
 const roomId=()=>Array.from({length:6},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[randomIndex(32)]).join("");
-const peerId=code=>"shadow-run-city-v1-"+code;
-let mode=null, peer=null, upstream=null, room="", me=null, myName="", players=[], shadowId=null, counts={}, state=null, view=null, chat=[], conns=new Map(), credentials=new Map(), localViewer=null, revision=0, seenRevision=-1, awaiting=false, timeout=null, lastHistory="", replayTimer=null;
+const peerId=code=>"shadow-run-city-v2-"+code;
+let mode=null, peer=null, upstream=null, room="", me=null, myName="", players=[], shadowId=null, counts={}, settings={length:"quick",tickets:"unlimited"}, state=null, view=null, chat=[], conns=new Map(), credentials=new Map(), localViewer=null, revision=0, seenRevision=-1, awaiting=false, timeout=null, lastHistory="", replayTimer=null;
 function storageKey(code,name){return "shadowRun:"+code+":"+keyName(name)}
 function savedToken(code,name){try {let k=storageKey(code,name),t=localStorage.getItem(k);if(!t){t=token();localStorage.setItem(k,t)}return t}catch{return token()}}
 function publicRoster(){return players.map(p=>({id:p.id,name:p.name,online:p.online,host:p.host}))}
 function paused(){return mode==="host"&&players.some(p=>!p.online)}
 function payload(id){
- return {type:"state",revision,room,players:publicRoster(),shadowId,counts:{...counts},chat:clone(chat),paused:paused(),game:state?filteredState(state,id):null};
+ return {type:"state",revision,room,players:publicRoster(),shadowId,counts:{...counts},settings:{...settings},chat:clone(chat),paused:paused(),game:state?filteredState(state,id):null};
 }
 function send(c,msg){if(c?.open)try{c.send(msg)}catch{}}
 function broadcast(){
@@ -148,18 +171,25 @@ function broadcast(){
 function receive(data){
  if(!data||data.type!=="state"||data.revision<seenRevision)return;
  seenRevision=data.revision;awaiting=false;clearTimeout(timeout);view=data;room=data.room;
- if(mode==="client"){players=data.players;shadowId=data.shadowId;counts=data.counts;chat=data.chat}
+ if(mode==="client"){players=data.players;shadowId=data.shadowId;counts=data.counts;chat=data.chat;settings=data.settings||settings}
  render();
 }
 function showPass(owner){
- screen("game");$("turnLabel").textContent="Pass the device";$("turnDetail").textContent="Hidden information is concealed.";modal("Pass to "+(players.find(p=>p.id===owner)?.name||"next player"),"Only the current player should look at the screen. Previous private information has been removed from the view.",[["I am ready",()=>{closeModal();receive(payload(owner))},true]]);
+ screen("game");$("turnLabel").textContent="Pass the device";$("turnDetail").textContent="Hidden information is concealed.";modal("Pass to "+(players.find(p=>p.id===owner)?.name||"next player"),"Only the current player should look at the screen.",[["I'm ready",()=>{closeModal();receive(payload(owner))},true]]);
 }
-function clearPrivate(){for(const id of ["tokens","route","players","travelLog","history","chat"])$(id).replaceChildren();document.querySelectorAll(".station.legal").forEach(e=>{e.classList.remove("legal");e.setAttribute("tabindex","-1");e.querySelector(".reach")?.remove();e.querySelector("title").textContent="Station "+e.dataset.id;e.setAttribute("aria-label","Station "+e.dataset.id)});$("shadowActions").hidden=true;$("result").hidden=true;$("black").checked=false;$("mapHint").textContent="Pass the device before continuing."}
+function clearPrivate(){for(const id of ["tokens","route","players","travelLog","history","chat"])$(id).replaceChildren();document.querySelectorAll(".station.legal").forEach(e=>{e.classList.remove("legal");e.setAttribute("tabindex","-1");e.querySelector(".reach")?.remove();e.querySelector("title").textContent="Station "+e.dataset.id;e.setAttribute("aria-label","Station "+e.dataset.id)});$("shadowActions").hidden=true;$("result").hidden=true;$("black").checked=false;$("turnCard").classList.remove("yourturn");$("mapHint").textContent="Pass the device before continuing."}
 function defaultCounts(){
  const ds=players.filter(p=>p.id!==shadowId);counts={};
  ds.forEach((p,i)=>counts[p.id]=ds.length?Math.floor(5/ds.length)+(i<5%ds.length?1:0):0);
 }
 function addPlayer(name,host=false){const p={id:token(),name,online:true,host};players.push(p);if(!shadowId)shadowId=p.id;defaultCounts();return p}
+// Lobby only: drop players who are gone so the room never gets stuck waiting for them.
+function pruneOffline(){
+ const before=players.length;players=players.filter(p=>p.online);
+ for(const id of [...credentials.keys()])if(!players.some(p=>p.id===id))credentials.delete(id);
+ if(!players.some(p=>p.id===shadowId))shadowId=players[0]?.id||null;
+ if(players.length!==before)defaultCounts();
+}
 function hostError(c,msg){send(c,{type:"error",message:msg})}
 function attachIncoming(c){
  let bound=null;
@@ -171,7 +201,7 @@ function attachIncoming(c){
    if(!name||!/^[a-f0-9]{32}$/.test(secret)){hostError(c,"Invalid name or session.");return}
    let p=players.find(x=>keyName(x.name)===keyName(name));
    if(p){
-    if(p.host||credentials.get(p.id)!==secret){hostError(c,"Name reserved. Rejoin using the original browser and name.");return}
+    if(p.host||credentials.get(p.id)!==secret){hostError(c,"Name taken. Pick another name, or rejoin from your original browser.");return}
     if(p.online){hostError(c,"That player is already connected.");return}
     p.online=true;
    }else{
@@ -183,7 +213,7 @@ function attachIncoming(c){
   if(conns.get(bound)!==c)return;
   try{handleRequest(bound,msg)}catch(e){hostError(c,e.message)}
  });
- const gone=()=>{if(bound&&conns.get(bound)===c){conns.delete(bound);const p=players.find(p=>p.id===bound);if(p)p.online=false;broadcast()}};
+ const gone=()=>{if(bound&&conns.get(bound)===c){conns.delete(bound);const p=players.find(p=>p.id===bound);if(p)p.online=false;if(!state)pruneOffline();broadcast()}};
  c.on("close",gone);c.on("error",gone);
 }
 function handleRequest(id,msg){
@@ -194,7 +224,8 @@ function handleRequest(id,msg){
   chat.push({name:p.name,text:msg.text.trim().slice(0,240)});chat=chat.slice(-80);broadcast();return;
  }
  if(!state||state.winner||paused())throw Error("Game is not ready or is paused.");
- if(msg.revision!==revision)throw Error("State changed. Try again.");
+ // Stale-action guard keyed to game history, so chat messages never invalidate a move.
+ if(msg.stamp!==state.history.length)throw Error("The board changed. Try again.");
  if(actor(state).owner!==id)throw Error("It is not your turn.");
  if(msg.type==="move")state=applyMove(state,msg);
  else if(msg.type==="double")state=activateDouble(state);
@@ -203,7 +234,7 @@ function handleRequest(id,msg){
 }
 function request(msg){
  if(awaiting)return;
- msg={...msg,revision:seenRevision};
+ msg={...msg,revision:seenRevision,stamp:view?.game?.history.length};
  if(mode==="client"){
   if(!upstream?.open){toast("Host connection is unavailable.");return}
   awaiting=true;send(upstream,msg);timeout=setTimeout(()=>{awaiting=false;toast("No response. Reconnect if needed.")},8000);
@@ -212,9 +243,9 @@ function request(msg){
 function nameInput(){const name=safeName($("name").value);if(!name)throw Error("Enter your name first.");return name}
 function status(t){$("status").textContent=t}
 function initSession(newMode,name){
- mode=newMode;myName=name;players=[];state=null;view=null;chat=[];conns=new Map();credentials=new Map();shadowId=null;counts={};revision=0;seenRevision=-1;lastHistory="";localViewer=null;awaiting=false;clearTimeout(timeout);
+ mode=newMode;myName=name;players=[];state=null;view=null;chat=[];conns=new Map();credentials=new Map();shadowId=null;counts={};settings={length:"quick",tickets:"unlimited"};revision=0;seenRevision=-1;lastHistory="";localViewer=null;awaiting=false;clearTimeout(timeout);
 }
-function networkAvailable(){if(typeof Peer!=="function")throw Error("PeerJS could not load. Check internet or use hot-seat mode.")}
+function networkAvailable(){if(typeof Peer!=="function")throw Error("PeerJS could not load. Check internet or play on this device.")}
 function makePeer(id){networkAvailable();return id?new Peer(id,{debug:0}):new Peer({debug:0})}
 function setupPeerErrors(p,hosting){
  p.on("error",e=>{if(p!==peer)return;const msg="Connection error: "+(e.type||"network")+".";if(!view)status(msg);else toast(msg);if(!hosting&&(!upstream?.open))hostLost(msg)});
@@ -256,20 +287,25 @@ function svg(tag,attrs={},parent){const el=document.createElementNS(NS,tag);for(
 function txt(parent,text,attrs){let e=svg("text",attrs,parent);e.textContent=text;return e}
 function stationAt(id){return STATIONS[id-1]}
 function drawBase(){
- const g=$("base");svg("rect",{width:1030,height:755,fill:"#1b3439"},g);
- // Abstract districts and river cut; route lines remain legible above the terrain.
- for(let i=0;i<9;i++)for(let j=0;j<12;j++)svg("rect",{x:30+j*83,y:30+i*77,width:72,height:65,rx:10,fill:(i+j)%3===0?"#28434a":"#233d43",opacity:.68},g);
- svg("path",{d:"M-30 445 C170 340 280 480 410 442 S690 355 820 425 S1010 490 1060 401",fill:"none",stroke:"#356778","stroke-width":58,opacity:.75},g);
- for(const [name,x,y]of [["NORTHGATE",115,31],["OLD QUARTER",445,31],["EAST MARKET",760,31],["SOUTH DOCKS",95,733],["CROWN DISTRICT",430,733],["LIGHTHOUSE",820,733]])txt(g,name,{x,y,class:"map-label","font-size":16});
- for(const type of ["taxi","bus","underground","ferry"])for(const e of EDGES.filter(e=>e.type===type)){
+ const g=$("base");svg("rect",{width:1030,height:755,fill:"#e9eef2"},g);
+ const shore=[...RIVER].reverse().map(p=>p.join(" ")).join(" L"), river="M"+RIVER.map(p=>p.join(" ")).join(" L");
+ svg("path",{d:"M-40 -40 L1070 -40 L"+shore+" Z",fill:"#f5f2ea"},g);
+ svg("path",{d:"M-40 800 L1070 800 L"+shore+" Z",fill:"#efece3"},g);
+ for(const s of STATIONS)svg("circle",{cx:s.x,cy:s.y,r:38,fill:"#e7e1d2",opacity:.55},g);
+ svg("path",{d:river,fill:"none",stroke:"#a9cfe3","stroke-width":60,"stroke-linejoin":"round"},g);
+ svg("path",{d:river,fill:"none",stroke:"#c8e3f2","stroke-width":48,"stroke-linejoin":"round"},g);
+ txt(g,"HARBORLIGHT RIVER",{x:240,y:414,"text-anchor":"middle",class:"map-caption",transform:"rotate(14 240 410)"});
+ for(const [name,x,y]of [["NORTHGATE",175,20],["OLD QUARTER",515,20],["EAST MARKET",855,20],["SOUTH DOCKS",175,745],["CROWN DISTRICT",515,745],["LIGHTHOUSE",855,745]])txt(g,name,{x,y,class:"map-label","font-size":16,"text-anchor":"middle"});
+ for(const type of MODES)for(const e of EDGES.filter(e=>e.type===type)){
   const a=stationAt(e.a),b=stationAt(e.b),d=type==="ferry"?"M"+a.x+" "+a.y+" Q"+((a.x+b.x)/2+35)+" "+((a.y+b.y)/2)+" "+b.x+" "+b.y:"M"+a.x+" "+a.y+" L"+b.x+" "+b.y;
-  if(type!=="taxi")svg("path",{d,stroke:"#14232a","stroke-width":type==="ferry"?8:7,fill:"none","stroke-linecap":"round",opacity:.85},g);
-  svg("path",{d,stroke:COLORS[type],"stroke-width":type==="taxi"?2.2:type==="ferry"?5:3.5,fill:"none","stroke-dasharray":type==="ferry"?"7 5":"none","stroke-linecap":"round",opacity:type==="taxi"?.7:.9},g);
+  if(type==="taxi"&&bank(a)!==bank(b))svg("path",{d,stroke:"#b8b2a7","stroke-width":16,fill:"none"},g); // bridge deck
+  if(type!=="taxi")svg("path",{d,stroke:"#ffffff","stroke-width":type==="ferry"?8:7,fill:"none","stroke-linecap":"round",opacity:.9},g);
+  svg("path",{d,stroke:COLORS[type],"stroke-width":type==="taxi"?2.4:type==="ferry"?4:3.5,fill:"none","stroke-dasharray":type==="ferry"?"7 5":"none","stroke-linecap":"round",opacity:type==="taxi"?.8:.95},g);
  }
  for(const s of STATIONS){
   const g=svg("g",{class:"station",transform:"translate("+s.x+" "+s.y+")","data-id":s.id,role:"button",tabindex:"-1","aria-label":"Station "+s.id},$("stations"));
-  const types=MODES.filter(t=>GRAPH[s.id][t].length);types.forEach((t,i)=>{let r=20+i*2.4;svg("circle",{r,fill:"none",stroke:t==="ferry"?"#101820":COLORS[t],"stroke-width":2.3},g)});
-  svg("circle",{r:17,fill:"#162832",stroke:"#a6b3a9","stroke-width":1.3,class:"core"},g);txt(g,s.id,{y:4.2,"text-anchor":"middle","font-size":12,"font-weight":800,fill:"#edf4e9","pointer-events":"none"});
+  const types=MODES.filter(t=>GRAPH[s.id][t].length);types.forEach((t,i)=>{let r=20+i*2.4;svg("circle",{r,fill:"none",stroke:COLORS[t],"stroke-width":2.3},g)});
+  svg("circle",{r:17,fill:"#ffffff",stroke:"#64748b","stroke-width":1.3,class:"core"},g);txt(g,s.id,{class:"num",y:4.2,"text-anchor":"middle","font-size":12,"font-weight":800,fill:"#17212e","pointer-events":"none"});
   const title=svg("title",{},g);title.textContent="Station "+s.id+" · "+types.map(t=>LABEL[t]).join(", ");
   g.addEventListener("click",()=>selectStation(s.id));g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selectStation(s.id)}});
  }
@@ -284,27 +320,29 @@ $("map").addEventListener("pointerdown",e=>{pointers.set(e.pointerId,{x:e.client
 $("map").addEventListener("pointermove",e=>{
  if(!pointers.has(e.pointerId))return;
  const prev=pointers.get(e.pointerId),now={x:e.clientX,y:e.clientY};pointers.set(e.pointerId,now);
- if(pointers.size===2){const other=[...pointers.entries()].find(([id])=>id!==e.pointerId)[1];let old=Math.hypot(prev.x-other.x,prev.y-other.y),cur=Math.hypot(now.x-other.x,now.y-other.y);if(old&&cur)zoom(old/cur);drag.moved=true}
+ if(pointers.size===2){const other=[...pointers.entries()].find(([id])=>id!==e.pointerId)[1];let old=Math.hypot(prev.x-other.x,prev.y-other.y),cur=Math.hypot(now.x-other.x,now.y-other.y);if(old&&cur)zoom(old/cur);if(drag)drag.moved=true}
  else if(drag){if(Math.hypot(now.x-drag.x,now.y-drag.y)>4)drag.moved=true;if(drag.moved){const r=$("map").getBoundingClientRect();box.x-=(now.x-prev.x)*box.w/r.width;box.y-=(now.y-prev.y)*box.h/r.height;updateBox()}}
  if(drag?.moved)try{$("map").setPointerCapture(e.pointerId)}catch{}
 });
 function stopPointer(e){pointers.delete(e.pointerId);if(drag?.moved)suppressUntil=Date.now()+250;if(!pointers.size)drag=null}
 $("map").addEventListener("pointerup",stopPointer);$("map").addEventListener("pointercancel",stopPointer);$("map").addEventListener("pointerleave",stopPointer);
 $("zoomIn").onclick=()=>zoom(.8);$("zoomOut").onclick=()=>zoom(1.25);$("resetZoom").onclick=()=>{box={x:0,y:0,w:1030,h:755};updateBox()};
+$("findMe").onclick=()=>{const v=view?.game;if(!v)return;let a=v.turn===0?v.shadow:v.detectives[v.turn-1];if(!a?.pos)a=v.detectives.find(d=>d.owner===myId())||v.detectives[0];if(!a?.pos)return;const p=stationAt(a.pos),w=460,h=w*755/1030;box={x:p.x-w/2,y:p.y-h/2,w,h};updateBox()};
 function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
 function screen(id){document.querySelectorAll(".screen").forEach(e=>e.classList.toggle("active",e.id===id))}
-function ticketChip(type,n){let e=el("span",undefined,"ticket"),num=el("span",String(n),"counter");num.style.background=COLORS[type];e.append(LABEL[type],num);return e}
+function ticketChip(type,n){let e=el("span",undefined,"ticket"),dot=el("i",undefined,"tdot");dot.style.background=COLORS[type];e.append(dot,LABEL[type]+" ",el("b",n>=50?"∞":String(n)));return e}
 function modal(title,body,actions){$("modalTitle").textContent=title;$("modalText").textContent=body;$("modalActions").replaceChildren();for(const [label,fn,primary]of actions){let b=el("button",label,primary?"primary":"");b.onclick=fn;$("modalActions").append(b)}$("modal").hidden=false}
 function closeModal(){$("modal").hidden=true}
 let toastTimer;function toast(t){$("toast").textContent=t;$("toast").hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").hidden=true,3000)}
+const HELP="🎯 Goal\nDetectives: land on the same station as Shadow, or trap them.\nShadow: stay free until the last round.\n\n👆 On your turn\nTap any glowing station. The ticket is picked for you, and the small label under each station shows which one. That's all!\n\n🔍 Clues\nShadow is hidden, but everyone sees which ticket Shadow used. On gold rounds Shadow's position is revealed. Orange circles show every station Shadow could be on right now.\n\n🕶 Shadow's tricks\nBlack ticket: hides your transport and lets you take ferries. Stations you can only reach that way use it automatically; tick \"Force Black ticket\" to use it anywhere.\nDouble move: move twice in one round.";
 function render(){
  if(!view)return;
- $("leave").hidden=false;$("connectionLabel").textContent=mode==="local"?"LOCAL HOT-SEAT":view.room+" · "+(mode==="host"?"HOST":"CONNECTED");
+ $("leave").hidden=false;$("connectionLabel").textContent=mode==="local"?"ONE DEVICE":view.room+" · "+(mode==="host"?"HOST":"CONNECTED");
  if(!view.game){screen("lobby");renderLobby();return}
  screen("game");renderGame();
 }
 function renderLobby(){
- const host=mode!=="client";$("lobbyMode").textContent=mode==="local"?"Local mode":"Online";$("roomCode").textContent=room;$("copy").hidden=mode==="local";$("lobbyHint").textContent=mode==="local"?"Pass the device between turns.":"Share the code or link with friends.";
+ const host=mode!=="client",cfg=view.settings||settings;$("lobbyMode").textContent=mode==="local"?"One device":"Online";$("roomCode").textContent=room;$("copy").hidden=mode==="local";$("lobbyHint").textContent=mode==="local"?"Pass the device between turns.":"Share the code or link with friends.";
  $("hostControls").hidden=!host;$("localName").parentElement.hidden=mode!=="local";
  $("roster").replaceChildren();for(const p of view.players){
   const row=el("div",undefined,"player"),name=el("span"),dot=el("i",undefined,"dot"+(p.online?"":" offline"));name.append(dot," "+p.name+(p.host?" (host)":""));row.append(name);
@@ -314,73 +352,90 @@ function renderLobby(){
   $("roster").append(row);
  }
  $("shadowSelect").replaceChildren(...view.players.map(p=>{let o=el("option",p.name);o.value=p.id;o.selected=p.id===view.shadowId;return o}));
+ $("lengthSelect").value=cfg.length;$("ticketSelect").value=cfg.tickets;
  const sum=Object.values(view.counts).reduce((a,b)=>a+b,0);
  $("start").disabled=!host||view.players.length<2||view.players.some(p=>!p.online)||sum<1||sum>5;
- $("lobbyInfo").textContent=view.players.length+"/6 players · "+sum+" detective(s) assigned"+(sum>5?" — reduce to 5 or fewer.":host?"":" — waiting for host.");
+ $("lobbyInfo").textContent=view.players.length+"/6 players · "+sum+" detective(s) · "+(cfg.length==="full"?"Full, 24 rounds":"Quick, 12 rounds")+" · "+(cfg.tickets==="limited"?"limited":"unlimited")+" detective tickets"+(sum>5?" — reduce to 5 or fewer.":host?"":" — waiting for host.");
 }
 function myId(){return mode==="local"?localViewer:me}
 function canAct(){return !!(view?.game&&!view.paused&&!view.game.winner&&view.game.activeOwner===myId()&&!awaiting)}
-function visibleMoves(){const v=view?.game;if(!canAct())return [];if(v.turn!==0)return v.legal;return v.legal.filter(m=>$("black").checked?m.ticket==="black":m.ticket!=="black")}
-function drawTokens(v){
+function visibleMoves(){const v=view?.game;if(!canAct())return [];if(v.turn!==0||!$("black").checked)return v.legal;return v.legal.filter(m=>m.ticket==="black")}
+// Auto-pick: the ticket type the mover holds most of; Black only when nothing else reaches the station.
+function bestMove(moves){const v=view.game,who=v.turn===0?v.shadow:v.detectives[v.turn-1],score=m=>m.ticket==="black"?-1:(who.tickets[m.ticket]||0);return moves.reduce((a,b)=>score(b)>score(a)?b:a)}
+function drawTokens(v,spots){
  const g=$("tokens");g.replaceChildren();
- if(v.lastSeen!=null){let p=stationAt(v.lastSeen);svg("circle",{cx:p.x,cy:p.y,r:31,fill:"none",stroke:"#f5f5f5","stroke-width":3,"stroke-dasharray":"4 4","pointer-events":"none"},g);txt(g,"LAST SEEN",{x:p.x,y:p.y-34,"text-anchor":"middle","font-size":10,fill:"white","font-weight":800,"pointer-events":"none"})}
+ if(spots&&$("hints").checked&&spots.length<60)for(const id of spots){const p=stationAt(id);svg("circle",{cx:p.x,cy:p.y,r:26,fill:"#f97316","fill-opacity":.15,stroke:"#f97316","stroke-width":2,"stroke-dasharray":"3 3","pointer-events":"none"},g)}
+ if(v.lastSeen!=null){let p=stationAt(v.lastSeen);svg("circle",{cx:p.x,cy:p.y,r:31,fill:"none",stroke:"#b45309","stroke-width":3,"stroke-dasharray":"4 4","pointer-events":"none"},g);txt(g,"LAST SEEN",{x:p.x,y:p.y-34,"text-anchor":"middle","font-size":10,fill:"#b45309","font-weight":800,"paint-order":"stroke",stroke:"#fff","stroke-width":3,"pointer-events":"none"})}
+ const active=v.winner?null:(v.turn===0?v.shadow:v.detectives[v.turn-1]);
  for(const a of [...v.detectives,...(v.shadow.pos?[v.shadow]:[])]){
-  const p=stationAt(a.pos);let shadow=a.id==="shadow",x=p.x+14,y=p.y-17;
-  svg("circle",{cx:x,cy:y,r:10,fill:a.color,stroke:"#101820","stroke-width":2,"pointer-events":"none"},g);
-  txt(g,shadow?"S":String(Number(a.id.slice(1))+1),{x,y:y+3.6,"text-anchor":"middle","font-size":10,"font-weight":900,fill:"#111827","pointer-events":"none"});
+  const p=stationAt(a.pos),shadow=a.id==="shadow",x=p.x+(shadow?-14:14),y=p.y-17;
+  if(active&&a.id===active.id)svg("circle",{cx:x,cy:y,r:10,fill:a.color,class:"pulse"},g);
+  svg("circle",{cx:x,cy:y,r:10,fill:a.color,stroke:"#fff","stroke-width":2,"pointer-events":"none"},g);
+  txt(g,shadow?"S":String(Number(a.id.slice(1))+1),{x,y:y+3.6,"text-anchor":"middle","font-size":10,"font-weight":900,fill:"#fff","pointer-events":"none"});
  }
 }
 function renderLegal(){
- const moves=visibleMoves(),dest=new Map();for(const m of moves){if(!dest.has(m.to))dest.set(m.to,[]);dest.get(m.to).push(m.ticket)}
- for(const e of $("stations").children){let id=Number(e.dataset.id),tickets=dest.get(id);e.classList.toggle("legal",!!tickets);e.setAttribute("tabindex",tickets?"0":"-1");e.setAttribute("aria-label","Station "+id+(tickets?", legal via "+tickets.map(t=>LABEL[t]).join(", "):""));e.querySelector("title").textContent="Station "+id+(tickets?" · "+tickets.map(t=>LABEL[t]).join(", "):"");let old=e.querySelector(".reach");if(old)old.remove();if(tickets)txt(e,tickets.map(t=>({taxi:"T",bus:"B",underground:"U",black:"K"})[t]).join("/"),{class:"reach",y:33,"text-anchor":"middle","font-size":11,"font-weight":900,fill:"#e8ff8b","paint-order":"stroke",stroke:"#14232a","stroke-width":3,"pointer-events":"none"})}
+ const moves=visibleMoves(),dest=new Map();for(const m of moves){if(!dest.has(m.to))dest.set(m.to,[]);dest.get(m.to).push(m)}
+ for(const e of $("stations").children){let id=Number(e.dataset.id),list=dest.get(id),pick=list?bestMove(list):null;e.classList.toggle("legal",!!pick);e.setAttribute("tabindex",pick?"0":"-1");e.setAttribute("aria-label","Station "+id+(pick?", move here by "+LABEL[pick.ticket]:""));e.querySelector("title").textContent="Station "+id+(pick?" · go by "+LABEL[pick.ticket]:"");let old=e.querySelector(".reach");if(old)old.remove();if(pick)txt(e,LABEL[pick.ticket],{class:"reach",y:35,"text-anchor":"middle","font-size":10,"font-weight":900,fill:pick.ticket==="black"?"#17212e":"#1d4ed8","paint-order":"stroke",stroke:"#fff","stroke-width":3,"pointer-events":"none"})}
 }
 function renderGame(){
- const v=view.game,own=canAct(),isShadow=v.shadow.owner===myId();
- $("mapRound").textContent="ROUND "+v.round+" / 24";$("roundLabel").textContent="ROUND "+v.round+" / 24";
- $("turnLabel").textContent=v.winner?v.winner.team+" wins":view.paused?"Game paused":v.actorName+(own?" · Your turn":"");
- $("turnDetail").textContent=v.winner?"The full fugitive route is now public.":view.paused?"Waiting for disconnected players to rejoin.":own?(v.doubleActive?"Double move: leg "+(v.leg+1)+" of 2.":"Select a reachable station."):"Waiting for "+(view.players.find(p=>p.id===v.activeOwner)?.name||"player")+".";
- $("mapHint").textContent=own?"Highlighted stations are legal destinations.":"Pan or zoom to inspect the city.";
- $("shadowActions").hidden=!(own&&isShadow&&v.turn===0);$("double").disabled=!v.canDouble;
- if(!isShadow||v.turn!==0)$("black").checked=false; else if(own && !v.legal.some(m=>m.ticket!=="black") && v.legal.some(m=>m.ticket==="black")) $("black").checked=true;
+ const v=view.game,own=canAct(),isShadow=v.shadow.owner===myId(),next=v.reveals.find(r=>r>=v.round),spots=v.winner?null:possibleSpots(v);
+ $("mapRound").textContent="ROUND "+v.round+" / "+v.maxRound;$("roundLabel").textContent="ROUND "+v.round+" / "+v.maxRound+(next&&!v.winner?" · next reveal: round "+next:"");
+ $("turnLabel").textContent=v.winner?v.winner.team+" win":view.paused?"Game paused":own?"Your turn · "+v.actorName:v.actorName+"'s turn";
+ const revealNow=own&&isShadow&&v.reveals.includes(v.round);let detail;
+ if(v.winner)detail="Shadow's full route is now shown on the map.";
+ else if(view.paused)detail="Waiting for disconnected players to rejoin.";
+ else if(own&&isShadow)detail=(v.doubleActive?"Double move: leg "+(v.leg+1)+" of 2. Tap a glowing station.":"Tap a glowing station to slip away. Detectives only see which ticket you used.")+(revealNow?" ⚠ This round reveals your position!":"");
+ else if(own)detail="Tap a glowing station to move "+v.actorName+". The ticket is chosen for you.";
+ else detail="Waiting for "+(view.players.find(p=>p.id===v.activeOwner)?.name||"player")+"…";
+ $("turnDetail").textContent=detail;$("turnDetail").className=revealNow?"warn":"";
+ $("turnCard").classList.toggle("yourturn",own);
+ $("mapHint").textContent=(own?"Glowing stations are where you can go.":"Drag to pan, scroll or pinch to zoom.")+(spots?.length?" Shadow could be at "+spots.length+" station"+(spots.length===1?"":"s")+".":"");
+ const shadowTurn=own&&isShadow&&v.turn===0;
+ $("shadowActions").hidden=!shadowTurn;$("double").disabled=!v.canDouble;$("black").disabled=!shadowTurn||!v.legal.some(m=>m.ticket==="black");
+ if(!shadowTurn)$("black").checked=false;
  $("result").hidden=!v.winner;$("backLobby").hidden=mode==="client";
- if(v.winner){$("winner").textContent=v.winner.team+" wins!";$("reason").textContent=v.winner.reason;drawRoute(v.route)}
+ if(v.winner){$("winner").textContent=v.winner.team+" win!";$("reason").textContent=v.winner.reason;drawRoute(v.route)}
  else {$("route").replaceChildren();clearInterval(replayTimer)}
- drawTokens(v);renderLegal();
+ drawTokens(v,spots);renderLegal();
  $("players").replaceChildren();for(const a of [v.shadow,...v.detectives]){
   const row=el("div",undefined,"player"),left=el("div"),label=el("strong",a.name);label.style.color=a.color;left.append(label,el("div",(view.players.find(p=>p.id===a.owner)?.name||"")+" · "+(a.pos?"Station "+a.pos:"Hidden"),"muted"));let t=el("div",undefined,"tickets");for(const [type,n]of Object.entries(a.tickets))t.append(ticketChip(type,n));row.append(left,t);$("players").append(row);
  }
- $("travelLog").replaceChildren();v.log.forEach((entries,i)=>{let slot=el("div",undefined,"slot"+(REVEALS.has(i+1)?" reveal":"")+(v.round===i+1?" now":""));slot.append(el("span",String(i+1)));for(const e of entries){let leg=el("span",LABEL[e.ticket]+(e.reveal?" · "+e.reveal:""),"leg");leg.style.color=COLORS[e.ticket];slot.append(leg)}$("travelLog").append(slot)});
+ $("travelLog").replaceChildren();v.log.forEach((entries,i)=>{let slot=el("div",undefined,"slot"+(v.reveals.includes(i+1)?" reveal":"")+(v.round===i+1&&!v.winner?" now":""));slot.append(el("span",String(i+1)));for(const e of entries){let leg=el("span",LABEL[e.ticket]+(e.reveal?" · "+e.reveal:""),"leg");leg.style.borderColor=COLORS[e.ticket];slot.append(leg)}$("travelLog").append(slot)});
  $("history").replaceChildren(...v.history.slice(-35).reverse().map(x=>el("div",x)));
  $("chat").replaceChildren(...view.chat.slice(-30).map(x=>el("div",x.name+": "+x.text)));$("chat").scrollTop=$("chat").scrollHeight;
  const latest=v.history.at(-1);if(latest&&latest!==lastHistory){if(lastHistory)toast(latest);lastHistory=latest}
 }
 function drawRoute(route,limit=route?.length||0){
  const g=$("route");g.replaceChildren();if(!route)return;const slice=route.slice(0,limit),points=slice.map(e=>{let p=stationAt(e.pos);return p.x+","+p.y}).join(" ");
- svg("polyline",{points,fill:"none",stroke:"#fff","stroke-width":5,"stroke-dasharray":"8 4",opacity:.92,"stroke-linejoin":"round","pointer-events":"none"},g);
- slice.forEach((e,i)=>{let p=stationAt(e.pos);svg("circle",{cx:p.x,cy:p.y,r:6,fill:"#fff",stroke:"#101820","stroke-width":2,"pointer-events":"none"},g);txt(g,i===0?"START":e.round+"." + e.leg,{x:p.x,y:p.y-26,"font-size":10,"font-weight":900,fill:"white","text-anchor":"middle","paint-order":"stroke",stroke:"#172c36","stroke-width":3,"pointer-events":"none"})});
+ svg("polyline",{points,fill:"none",stroke:"#17212e","stroke-width":4,"stroke-dasharray":"8 4",opacity:.85,"stroke-linejoin":"round","pointer-events":"none"},g);
+ slice.forEach((e,i)=>{let p=stationAt(e.pos);svg("circle",{cx:p.x,cy:p.y,r:6,fill:"#fff",stroke:"#17212e","stroke-width":2,"pointer-events":"none"},g);txt(g,i===0?"START":e.round+"."+e.leg,{x:p.x,y:p.y-26,"font-size":10,"font-weight":900,fill:"#17212e","text-anchor":"middle","paint-order":"stroke",stroke:"#fff","stroke-width":3,"pointer-events":"none"})});
 }
 function selectStation(to){
  if(Date.now()<suppressUntil||!canAct())return;
  const moves=visibleMoves().filter(m=>m.to===to);if(!moves.length)return;
- const commit=ticket=>{closeModal();request({type:"move",to,ticket})};
- if(moves.length===1){commit(moves[0].ticket);return}
- modal("Travel to station "+to,"Choose your transport ticket.",[...moves.map(m=>[LABEL[m.ticket],()=>commit(m.ticket),true]),["Cancel",closeModal]]);
+ request({type:"move",to,ticket:bestMove(moves).ticket});
 }
 // ===== UI / LOBBY CONTROLS =====
 $("create").onclick=createOnline;$("join").onclick=joinOnline;$("local").onclick=createLocal;
-$("leave").onclick=()=>modal("Leave the city?",mode==="host"?"Leaving will end the online room for everyone.":"You can reconnect to the online room from the same browser.",[["Leave",leaveRoom,true],["Cancel",closeModal]]);
+$("help").onclick=()=>{if(!$("modal").hidden)return;modal("How to play",HELP,[["Got it",closeModal,true]])};
+$("leave").onclick=()=>{if(!$("modal").hidden)return;modal("Leave the city?",mode==="host"?"Leaving will end the online room for everyone.":mode==="local"?"This ends the game on this device.":"You can reconnect to the online room from the same browser.",[["Leave",leaveRoom,true],["Cancel",closeModal]])};
 $("shadowSelect").onchange=()=>{if(mode==="client"||state)return;shadowId=$("shadowSelect").value;defaultCounts();broadcast()};
+$("lengthSelect").onchange=()=>{if(mode==="client"||state)return;settings.length=$("lengthSelect").value;broadcast()};
+$("ticketSelect").onchange=()=>{if(mode==="client"||state)return;settings.tickets=$("ticketSelect").value;broadcast()};
 $("addLocal").onclick=()=>{if(mode!=="local"||state)return;let n=safeName($("localName").value);if(!n||players.length>=6||players.some(p=>keyName(p.name)===keyName(n))){toast("Enter a unique name; maximum six players.");return}addPlayer(n);$("localName").value="";broadcast()};
+$("localName").onkeydown=e=>{if(e.key==="Enter")$("addLocal").click()};
 $("start").onclick=()=>{
  if(mode==="client"||state||players.length<2||players.length>6||players.some(p=>!p.online)||!players.some(p=>p.id===shadowId))return;
  const ds=players.filter(p=>p.id!==shadowId),sum=ds.reduce((a,p)=>a+Number(counts[p.id]),0);
  if(!ds.every(p=>Number.isInteger(counts[p.id])&&counts[p.id]>=1)||sum<1||sum>5){toast("Assign between one and five detectives.");return}
- state=makeGame(players,shadowId,counts);localViewer=null;lastHistory="";broadcast();
+ state=makeGame(players,shadowId,counts,settings);localViewer=null;lastHistory="";box={x:0,y:0,w:1030,h:755};updateBox();broadcast();
 };
 $("copy").onclick=async()=>{const url=new URL(location.href);url.searchParams.set("room",room);try{await navigator.clipboard.writeText(url.href);toast("Invite link copied.")}catch{modal("Invite link",url.href,[["Close",closeModal,true]])}};
 $("black").onchange=renderLegal;$("double").onclick=()=>{if(canAct())request({type:"double"})};
+$("hints").onchange=()=>{if(view?.game)renderGame()};
 $("chatForm").onsubmit=e=>{e.preventDefault();const text=$("chatInput").value.trim();if(text&&view&&!awaiting){request({type:"chat",text});$("chatInput").value=""}};
 $("replay").onclick=()=>{const route=view?.game?.route;if(!route)return;clearInterval(replayTimer);let i=1;drawRoute(route,i);replayTimer=setInterval(()=>{drawRoute(route,++i);if(i>=route.length)clearInterval(replayTimer)},450)};
-$("backLobby").onclick=()=>{if(mode==="client")return;state=null;localViewer=null;clearPrivate();clearInterval(replayTimer);broadcast()};
+$("backLobby").onclick=()=>{if(mode==="client")return;state=null;localViewer=null;clearPrivate();clearInterval(replayTimer);pruneOffline();broadcast()};
 const invite=new URLSearchParams(location.search).get("room");if(invite)$("roomInput").value=invite.toUpperCase().slice(0,6);
 </script></body></html>
